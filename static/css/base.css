@@ -22,6 +22,7 @@
 }
 
 :root {
+  color-scheme: only light; /* Phones in dark mode must not repaint the page. */
   --navy: #061532;
   --ink: #0b1b3f;
   --text: #43516d;
