@@ -214,7 +214,7 @@ Things to know about the free plans:
 
 ## Images
 
-The originals in `images/` are unchanged. The two photos in `static/images/`, used
+The design examples in `images/` are only on the development PC. The two photos in `static/images/`, used
 on the password pages, are by the
 U.S. Department of Agriculture and are in the public domain:
 [warehouse.webp](https://commons.wikimedia.org/wiki/File:Food_box_packing_facility_during_covid.jpg)
