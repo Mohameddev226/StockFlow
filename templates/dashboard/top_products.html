@@ -1,0 +1,10 @@
+{% load ui %}
+<section class="sfd-card" id="top-products" data-refresh>
+  <div class="sfd-top"><h2 class="sfd-h2">{% if top_products_url %}<a class="sfd-plain" href="{{ top_products_url }}">Top Selling Products</a>{% else %}Your Top Selling Products{% endif %}</h2><span class="sfd-note">last {{ sales.days }} days</span></div>
+  {% if top_products %}
+  <ol class="sfd-bars">
+    {% for product in top_products %}<li class="sfd-barrow"><span><a class="sfd-plain" href="{% url 'product_detail' product.key %}">{{ product.name }}</a></span><span class="sfd-track"><span class="sfd-fill" style="width: {{ product.share }}%"></span></span><b>{{ product.revenue|money }}</b></li>
+    {% endfor %}
+  </ol>
+  {% else %}<p class="sfd-note">No sales in the last {{ sales.days }} days.</p>{% endif %}
+</section>

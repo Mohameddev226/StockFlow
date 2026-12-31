@@ -1,0 +1,33 @@
+{% extends "base_app.html" %}
+{% load ui %}
+{% block title %}{{ purchase.number }} | StockFlow{% endblock %}
+{% block content %}
+<div class="page-head">
+  <div>
+    <h1>Purchase {{ purchase.number }}</h1>
+    <p>{{ purchase.supplier_name }}</p>
+  </div>
+  <div class="page-actions">
+    {% if can_return %}<a class="btn btn-outline" href="{% url 'purchase_return' purchase.pk %}">{% icon "undo-2" 18 %}Return</a>{% endif %}
+    {% if purchase.is_awaiting %}
+    <form method="post" action="{% url 'purchase_close' purchase.pk %}" data-submit-once>
+      {% csrf_token %}<button class="btn btn-outline" type="submit">{% if purchase.status == "partial" %}Close without the rest{% else %}Cancel order{% endif %}</button>
+    </form>
+    <a class="btn btn-primary" href="{% url 'purchase_receive' purchase.pk %}">{% icon "package-check" 18 %}Receive stock</a>
+    {% endif %}
+  </div>
+</div>
+<section class="panel">
+  <dl class="facts facts-row">
+    <div><dt>Status</dt><dd><span class="tag tag-{{ purchase.status_colour }}">{{ purchase.get_status_display }}</span></dd></div>
+    <div><dt>Date</dt><dd>{{ purchase.created_at|date:"M j, Y, g:i A" }}</dd></div>
+    <div><dt>Deliver to</dt><dd>{{ purchase.warehouse }}</dd></div>
+    <div><dt>Received and kept</dt><dd>{{ purchase.value|money }}</dd></div>
+    <div><dt>Person</dt><dd>{{ purchase.created_by }}</dd></div>
+    {% if purchase.reference %}<div><dt>Supplier's reference</dt><dd>{{ purchase.reference }}</dd></div>{% endif %}
+    {% if purchase.note %}<div><dt>Note</dt><dd>{{ purchase.note }}</dd></div>{% endif %}
+  </dl>
+</section>
+<section class="panel panel-flush">{% include "partials/table.html" %}</section>
+{% include "trading/returns.html" %}
+{% endblock %}

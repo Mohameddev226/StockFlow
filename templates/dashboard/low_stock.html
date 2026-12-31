@@ -1,0 +1,13 @@
+{% load humanize %}
+<section class="sfd-card">
+  <div class="sfd-top"><h2 class="sfd-h2">Low Stock Alerts</h2><span class="sfd-note"><a class="sfd-plain" href="{% url 'products' %}?stock=low">{{ counts.low|intcomma }} low</a>, <a class="sfd-plain" href="{% url 'products' %}?stock=out">{{ counts.out|intcomma }} out</a></span></div>
+  {% if attention %}
+  <ul class="sfd-list">
+    {% for product in attention %}
+    <li class="sfd-row"><span class="sfd-grow"><span class="sfd-named"><a class="sfd-strong" href="{{ product.get_absolute_url }}">{{ product.name }}</a><span class="sfd-chip sfd-chip--{{ product.stock_status }}">{% if product.stock_status == "low" %}Low{% else %}{{ product.stock_status_label }}{% endif %}</span></span><span class="sfd-note">{{ product.stock|intcomma }} left, low at {{ product.reorder_level|intcomma }}</span></span>{% if perms.accounts.process_purchases %}<a class="sfd-btn" href="{% url 'purchase_add' %}?product={{ product.pk }}" aria-label="Restock {{ product.name }}">Restock</a>{% endif %}</li>
+    {% endfor %}
+  </ul>
+  {% else %}
+  <p class="sfd-note">{% if counts.total %}Every product is above its low stock level.{% else %}No products yet.{% endif %}</p>
+  {% endif %}
+</section>

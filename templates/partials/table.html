@@ -1,0 +1,11 @@
+{% load ui %}
+<table class="data-table{% if compact %} data-table-compact{% endif %}">
+  <thead>
+    <tr>{% for column in table.columns %}<th scope="col"{% if column.is_number %} class="num"{% endif %}>{% if column.kind == "actions" %}<span class="visually-hidden">{{ column.label }}</span>{% else %}{{ column.label }}{% endif %}</th>{% endfor %}</tr>
+  </thead>
+  <tbody>
+    {% for row in table.rows %}<tr>{% for column in table.columns %}{% cell column row %}{% endfor %}</tr>
+    {% endfor %}
+  </tbody>
+  {% if table.totals %}<tfoot><tr>{% for column, value in table.total_cells %}{% total_cell column value %}{% endfor %}</tr></tfoot>{% endif %}
+</table>

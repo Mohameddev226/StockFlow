@@ -1,0 +1,5 @@
+{% if series.0.profit_text %}
+<p class="chart-key"><span class="key">Sales</span> <span class="key key-profit">Gross profit</span></p>
+{% endif %}
+<div class="chart" data-chart data-currency="{{ currency }}"></div>
+{{ series|json_script:"sales-series" }}

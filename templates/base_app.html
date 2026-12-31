@@ -1,0 +1,27 @@
+{% extends "base.html" %}
+{% load static ui %}
+{% block css %}
+<link rel="preload" href="{% static 'fonts/montserrat-latin.woff2' %}" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="{% static 'css/app.css' %}">
+{% endblock %}
+{% block js %}<script src="{% static 'js/forms.js' %}" defer></script>{% endblock %}
+{% block body_class %}app{% endblock %}
+{% block body %}
+<div class="sfn-layout">
+  {% include "partials/sidebar.html" %}
+  <main class="sfn-content" id="main">
+    <div class="app-main">
+      {% block search %}
+      {% if perms.accounts.view_products %}
+      <form class="app-search" role="search" action="{% url 'products' %}">
+        {% icon "search" 18 %}
+        <input class="form-control" type="search" name="q" placeholder="Search products..." aria-label="Search products by name, SKU, barcode or category">
+      </form>
+      {% endif %}
+      {% endblock %}
+      {% include "partials/notices.html" %}
+      {% block content %}{% endblock %}
+    </div>
+  </main>
+</div>
+{% endblock %}

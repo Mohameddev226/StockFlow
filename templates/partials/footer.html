@@ -1,0 +1,18 @@
+{% url 'home' as home %}
+<div class="sfc">
+  <footer class="sfc-footer">
+    <div class="sfc__inner">
+      <div class="sfc-footer__cols">
+        <div>
+          <div class="sfc-footer__logo"><svg viewBox="0 0 44 48" aria-hidden="true"><path d="M22 1 43 12 22 23 1 12z" fill="#3B82F6"/><path d="M1 15 20.5 25.5V47L1 36.5z" fill="#93C5FD"/><path d="M43 15 23.5 25.5V47L43 36.5z" fill="#60A5FA"/></svg><div><strong>Stock<span>Flow</span></strong><small>Inventory Management</small></div></div>
+          <p class="sfc-footer__about">Inventory management for products, warehouses, purchases and sales.</p>
+        </div>
+        <nav aria-label="Explore"><h3>Explore</h3><a href="{{ home }}#how-it-works">How It Works</a><a href="{{ home }}#features">Features</a><a href="{{ home }}#about">About</a></nav>
+        <nav aria-label="Account"><h3>Account</h3><a href="{% url 'dashboard' %}">Dashboard</a></nav>
+        <nav aria-label="Help"><h3>Help</h3><a href="{{ home }}#contact">Contact</a><a href="{% url 'terms' %}">Terms and Conditions</a></nav>
+      </div>
+      <div class="sfc-footer__line" aria-hidden="true"><span></span><svg viewBox="0 0 74 64"><use href="#ct-orange"/></svg></div>
+      <p class="sfc-footer__copy">&copy; {% now "Y" %} StockFlow. All rights reserved.</p>
+    </div>
+  </footer>
+</div>

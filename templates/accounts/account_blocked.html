@@ -1,0 +1,15 @@
+{% extends "base_auth.html" %}
+{% load ui %}
+{% block title %}Account {{ reason|title }} | StockFlow{% endblock %}
+{% block content %}
+<div class="auth-status is-red">{% icon "circle-pause" 24 %}</div>
+{% if reason == "suspended" %}
+<h1>Account suspended</h1>
+<p class="auth-intro">An administrator has suspended this account. Contact your administrator to have it reactivated.</p>
+{% else %}
+<h1>Account inactive</h1>
+<p class="auth-intro">This account is not active. Contact your administrator to have it reactivated.</p>
+{% endif %}
+<a class="btn btn-primary btn-block" href="{% url 'account_login' %}">Back to Sign In</a>
+<p class="auth-switch"><a href="{% url 'home' %}#contact">Contact us</a></p>
+{% endblock %}

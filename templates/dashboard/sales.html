@@ -1,0 +1,34 @@
+<section class="sfd-card" id="sales" data-refresh>
+  <div class="sfd-top">
+    <h2 class="sfd-h2">{% if all_sales %}Sales Overview{% else %}Your Sales Overview{% endif %}</h2>
+    <form class="sfd-range" data-period>
+      <select class="sfd-select" name="days" aria-label="Show sales for">{% for days in periods %}<option value="{{ days }}"{% if days == sales.days %} selected{% endif %}>Last {{ days }} Days</option>{% endfor %}</select>
+      <noscript><button class="sfd-btn">Show</button></noscript>
+    </form>
+  </div>
+  {% if sales.count %}
+  <p class="sfd-big"><b class="sfd-huge" style="--n: {{ cards.sales.value|length }}"><a class="sfd-plain" href="{{ cards.sales.url }}">{{ cards.sales.value }}</a></b><span>{% include "dashboard/change.html" with card=cards.sales %}</span></p>
+  <div class="sfd-chart" style="--axis: {{ chart.scale_width }}">
+    <div class="sfd-grid" aria-hidden="true">{% for amount in chart.scale %}<span>{{ amount }}</span>{% endfor %}</div>
+    <ul class="sfd-cols{% if chart.many %} sfd-cols--many sfd-cols--{{ sales.days }}{% endif %}" aria-label="Sales for each day">
+      {% for day in chart.columns %}<li class="sfd-col" style="--at: {{ day.at }}%" tabindex="{% if chart.many and not forloop.last %}-1{% else %}0{% endif %}"><span class="sfd-sr">{{ day.date }}: {{ day.sales }} sales{% if day.gross_profit %}, {{ day.gross_profit }} gross profit{% endif %}</span><span class="sfd-tip" aria-hidden="true">{% if chart.many %}{{ day.date }}<br>{% endif %}<b>{{ day.sales }}</b> sales{% if day.gross_profit %}, {{ day.gross_profit }} gross profit{% endif %}</span><span class="sfd-colwrap" aria-hidden="true">{% if day.is_best %}<b class="sfd-coltop{% if day.edge %} sfd-coltop--{{ day.edge }}{% endif %}">{{ day.sales }}</b>{% endif %}{% if day.cost_height != "0.00" %}<span class="sfd-cost" style="height: {{ day.cost_height }}%"></span>{% endif %}{% if day.gross_height != "0.00" %}<span class="sfd-gross" style="height: {{ day.gross_height }}%"></span>{% endif %}</span><span class="sfd-day" aria-hidden="true">{% if day.has_label %}{{ day.label }}{% else %}&nbsp;{% endif %}</span></li>
+      {% endfor %}
+    </ul>
+  </div>
+  {% if all_sales %}
+  <ul class="sfd-key">
+    <li><i class="sfd-dot sfd-dot--cost"></i><a class="sfd-plain" href="{{ cards.cost.url }}">Cost of goods<b>{{ cards.cost.value }}</b></a></li>
+    <li><i class="sfd-dot sfd-dot--gross"></i><a class="sfd-plain" href="{{ cards.gross_profit.url }}">Gross profit<b>{{ cards.gross_profit.value }}</b></a></li>
+    {% if cards.expenses %}
+    <li><a class="sfd-plain" href="{{ cards.expenses.url }}">Expenses<b>{{ cards.expenses.value }}</b></a></li>
+    <li class="sfd-net"><a class="sfd-plain" href="{{ cards.net_profit.url }}">Net profit<b>{{ cards.net_profit.value }}</b></a></li>
+    {% endif %}
+  </ul>
+  {% endif %}
+  {% else %}
+  <div class="sfd-empty">
+    <div class="sfd-ghosts" aria-hidden="true"><span class="sfd-ghostcol" style="height: 30%"></span><span class="sfd-ghostcol" style="height: 42%"></span><span class="sfd-ghostcol" style="height: 36%"></span><span class="sfd-ghostcol" style="height: 54%"></span><span class="sfd-ghostcol" style="height: 50%"></span><span class="sfd-ghostcol" style="height: 62%"></span><span class="sfd-ghostcol" style="height: 88%"></span></div>
+    <p class="sfd-emptytext"><b>No sales in the last {{ sales.days }} days.</b> {% if not all_sales %}Your sales will show here.{% elif steps %}Your sales, purchases and stock movements will show here.{% else %}Choose more days to see earlier sales.{% endif %}</p>
+  </div>
+  {% endif %}
+</section>

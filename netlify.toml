@@ -1,0 +1,22 @@
+# Netlify serves the design files itself and passes every other address on to
+# the Django server on Render. See README.md.
+[build]
+  command = "python netlify_build.py"
+  publish = "netlify-site"
+
+[build.environment]
+  PYTHON_VERSION = "3.14.3"
+
+# netlify_build.py puts the address from the RENDER_URL setting in place of
+# RENDER_URL_PLACEHOLDER.
+[[redirects]]
+  from = "/*"
+  to = "RENDER_URL_PLACEHOLDER/:splat"
+  status = 200
+  signed = "PROXY_SECRET"
+
+# The names of these files change whenever their contents do.
+[[headers]]
+  for = "/static/*"
+  [headers.values]
+    Cache-Control = "public, max-age=31536000, immutable"

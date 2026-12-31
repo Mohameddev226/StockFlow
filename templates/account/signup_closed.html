@@ -1,0 +1,11 @@
+{% extends "base_auth.html" %}
+{% block title %}Registration Closed | StockFlow{% endblock %}
+{% block heading %}
+<h1>Registration is closed</h1>
+<p>New accounts are created by an administrator.</p>
+{% endblock %}
+{% block content %}
+<p>To get access, ask your StockFlow administrator to add you. You can then sign in with the email address they used.</p>
+<a class="btn btn-primary btn-block" href="{% url 'account_login' %}">Back to Sign In</a>
+<p class="auth-switch"><a href="{% url 'home' %}#contact">Contact us</a></p>
+{% endblock %}

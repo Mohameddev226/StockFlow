@@ -1,0 +1,45 @@
+{% extends "base_app.html" %}
+{% load humanize ui %}
+{% block title %}{{ product.name }} | StockFlow{% endblock %}
+{% block content %}
+<div class="page-head">
+  <div>
+    <h1>{{ product.name }}</h1>
+    <p>{{ product.sku }}{% if product.barcode %}, barcode {{ product.barcode }}{% endif %}</p>
+  </div>
+  <div class="page-actions">
+    {% if perms.accounts.manage_products %}<a class="btn btn-outline" href="{% url 'product_edit' product.pk %}">{% icon "pencil" 18 %}Edit</a>{% endif %}
+    {% if perms.accounts.adjust_stock %}<a class="btn btn-outline" href="{% url 'adjustment_add' %}?product={{ product.pk }}">{% icon "sliders-horizontal" 18 %}Adjust stock</a>{% endif %}
+    {% if product.is_active and perms.accounts.process_purchases %}<a class="btn btn-outline" href="{% url 'purchase_add' %}?product={{ product.pk }}">{% icon "clipboard-list" 18 %}Purchase</a>{% endif %}
+    {% if product.is_active and perms.accounts.record_sales and product.stock > 0 %}<a class="btn btn-primary" href="{% url 'sale_add' %}?product={{ product.pk }}">{% icon "shopping-cart" 18 %}Sell</a>{% endif %}
+  </div>
+</div>
+{% if not product.is_active %}<div class="notice notice-warning">{% icon "circle-pause" 18 %}<p>This product is inactive. It can't be bought or sold.</p></div>{% endif %}
+<div class="detail-grid">
+  <section class="panel">
+    <h2>Details</h2>
+    <dl class="facts">
+      <div><dt>Status</dt><dd>{% include "partials/stock_tag.html" %}</dd></div>
+      <div><dt>In stock</dt><dd>{{ product.stock|intcomma }} {{ product.unit.abbreviation }}</dd></div>
+      <div><dt>Low stock level</dt><dd>{{ product.reorder_level|intcomma }}</dd></div>
+      <div><dt>Selling price</dt><dd>{{ product.price|money }}</dd></div>
+      {% if perms.accounts.monitor_inventory %}
+      <div><dt>Average cost</dt><dd>{{ product.cost|money }}</dd></div>
+      <div><dt>Stock value</dt><dd>{{ product.stock_value|money }}</dd></div>
+      {% endif %}
+      <div><dt>Category</dt><dd>{{ product.category|default:"None" }}</dd></div>
+      <div><dt>Unit</dt><dd>{{ product.unit }}</dd></div>
+    </dl>
+  </section>
+  <section class="panel panel-flush">
+    <h2 class="panel-title">Stock by warehouse</h2>
+    {% if levels.rows %}{% include "partials/table.html" with table=levels compact=True %}{% else %}<div class="empty"><p>None of this product is in stock.</p></div>{% endif %}
+  </section>
+</div>
+{% if movements %}
+<section class="panel panel-flush">
+  <div class="panel-title panel-title-row"><h2>Latest movements</h2><a href="{% url 'stock_movements' %}?q={{ product.sku|urlencode }}">View all</a></div>
+  {% if movements.rows %}{% include "partials/table.html" with table=movements %}{% else %}<div class="empty"><p>No stock has moved yet.</p></div>{% endif %}
+</section>
+{% endif %}
+{% endblock %}

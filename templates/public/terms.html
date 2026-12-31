@@ -1,0 +1,19 @@
+{% extends "base_public.html" %}
+{% block title %}Terms and Conditions | StockFlow{% endblock %}
+{% block meta %}<meta name="description" content="Terms and conditions for using a StockFlow account.">{% endblock %}
+{% block content %}
+<article class="container-xl prose">
+  <h1>Terms and Conditions</h1>
+  <p>These terms apply when you register for or use a StockFlow account.</p>
+  <h2>Your account</h2>
+  <p>Give accurate details when you register. New accounts start with the Staff role, and an administrator may change that role. Keep your password private, and do not share your account.</p>
+  <h2>Using the workspace</h2>
+  <p>Use StockFlow only for the inventory work you are authorized to do. Do not try to reach data or features outside your role, and do not disrupt the service for others.</p>
+  <h2>Suspension</h2>
+  <p>An administrator may suspend or reactivate an account at any time. A suspended account is signed out and cannot be used until it is reactivated.</p>
+  <h2>Your information</h2>
+  <p>StockFlow stores the name, email address and phone number you provide, and your sign-in and account history, in order to run your account. If you sign in with Google, StockFlow receives your name, email address and basic profile information from Google. It does not receive your Google password.</p>
+  <h2>Questions</h2>
+  <p>Send questions about these terms through the <a href="{% url 'home' %}#contact">contact form</a>.</p>
+</article>
+{% endblock %}

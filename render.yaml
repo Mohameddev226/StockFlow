@@ -1,0 +1,53 @@
+# Render reads this file to create the server and the database. See README.md.
+databases:
+  - name: stockflow-db
+    plan: free
+    region: frankfurt
+    postgresMajorVersion: "16"
+    databaseName: stockflow
+    user: stockflow
+    ipAllowList: [] # Only the web service below can connect.
+
+services:
+  - type: web
+    name: stockflow
+    runtime: python
+    plan: free
+    region: frankfurt
+    buildCommand: sh build.sh
+    startCommand: python -m gunicorn config.wsgi --workers 1 --threads 4 --timeout 60
+    healthCheckPath: /accounts/login/
+    envVars:
+      - key: PYTHON_VERSION
+        value: 3.14.3
+      - key: DJANGO_SECRET_KEY
+        generateValue: true
+      - key: DJANGO_TIME_ZONE
+        value: Africa/Mogadishu
+      - key: DJANGO_PROXY_COUNT
+        value: "1"
+      # "true" lets anyone with the address create a Staff account.
+      - key: REGISTRATION_OPEN
+        value: "false"
+      # Copy its value to the same setting on Netlify.
+      - key: PROXY_SECRET
+        generateValue: true
+      - key: DB_NAME
+        fromDatabase: { name: stockflow-db, property: database }
+      - key: DB_USER
+        fromDatabase: { name: stockflow-db, property: user }
+      - key: DB_PASSWORD
+        fromDatabase: { name: stockflow-db, property: password }
+      - key: DB_HOST
+        fromDatabase: { name: stockflow-db, property: host }
+      - key: DB_PORT
+        fromDatabase: { name: stockflow-db, property: port }
+      # Render asks for these once, when the server is created.
+      - key: ADMIN_EMAIL
+        sync: false
+      - key: ADMIN_PASSWORD
+        sync: false
+      - key: GOOGLE_CLIENT_ID
+        sync: false
+      - key: GOOGLE_CLIENT_SECRET
+        sync: false

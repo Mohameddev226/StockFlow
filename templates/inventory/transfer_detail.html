@@ -1,0 +1,18 @@
+{% extends "base_app.html" %}
+{% block title %}{{ transfer.number }} | StockFlow{% endblock %}
+{% block content %}
+<div class="page-head">
+  <div>
+    <h1>Transfer {{ transfer.number }}</h1>
+    <p>{{ transfer.source }} to {{ transfer.destination }}</p>
+  </div>
+</div>
+<section class="panel">
+  <dl class="facts facts-row">
+    <div><dt>Date</dt><dd>{{ transfer.created_at|date:"M j, Y, g:i A" }}</dd></div>
+    <div><dt>Person</dt><dd>{{ transfer.created_by }}</dd></div>
+    {% if transfer.note %}<div><dt>Note</dt><dd>{{ transfer.note }}</dd></div>{% endif %}
+  </dl>
+</section>
+<section class="panel panel-flush">{% include "partials/table.html" %}</section>
+{% endblock %}

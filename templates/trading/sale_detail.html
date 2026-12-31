@@ -1,0 +1,44 @@
+{% extends "base_app.html" %}
+{% load ui %}
+{% block title %}{{ sale.number }} | StockFlow{% endblock %}
+{% block content %}
+<div class="page-head">
+  <div>
+    <h1>Sale {{ sale.number }}</h1>
+    <p>{{ sale.customer_name }}</p>
+  </div>
+  <div class="page-actions">
+    {% if can_return %}<a class="btn btn-outline" href="{% url 'sale_return' sale.pk %}">{% icon "undo-2" 18 %}Return</a>{% endif %}
+    {% if sale.paid_at %}<a class="btn btn-outline" href="{% url 'sale_receipt' sale.pk %}" target="_blank" rel="noopener">{% icon "receipt" 18 %}Receipt</a>{% endif %}
+    <a class="btn btn-primary" href="{% url 'sale_invoice' sale.pk %}" target="_blank" rel="noopener">{% icon "file-text" 18 %}Invoice</a>
+  </div>
+</div>
+<section class="panel">
+  <dl class="facts facts-row">
+    <div><dt>Date</dt><dd>{{ sale.created_at|date:"M j, Y, g:i A" }}</dd></div>
+    <div><dt>Payment</dt><dd><span class="tag tag-{{ sale.payment_colour }}">{{ sale.payment_status }}</span>{% if sale.paid_at %} {{ sale.get_payment_method_display }}{% endif %}</dd></div>
+    <div><dt>Sold from</dt><dd>{{ sale.warehouse }}</dd></div>
+    <div><dt>Person</dt><dd>{{ sale.created_by }}</dd></div>
+    {% if sale.customer.phone %}<div><dt>Customer's phone</dt><dd>{{ sale.customer.phone }}</dd></div>{% endif %}
+    {% if sale.note %}<div><dt>Note</dt><dd>{{ sale.note }}</dd></div>{% endif %}
+  </dl>
+</section>
+{% if not sale.paid_at %}
+<form class="panel panel-row" method="post" action="{% url 'sale_pay' sale.pk %}" data-submit-once>
+  {% csrf_token %}
+  <div>
+    <h2>{{ sale.revenue|money }} to pay</h2>
+    <p>Mark the sale as paid when you have the money.</p>
+  </div>
+  <div class="inline-form">
+    <select class="form-select" name="payment_method" aria-label="Payment method">{% for value, label in methods %}<option value="{{ value }}"{% if value == sale.payment_method %} selected{% endif %}>{{ label }}</option>{% endfor %}</select>
+    <button class="btn btn-primary" type="submit">Mark as paid</button>
+  </div>
+</form>
+{% endif %}
+<section class="panel panel-flush">
+  {% include "partials/table.html" %}
+  {% if refunded %}<p class="table-note">{{ refunded|money }} of goods were returned, which leaves {{ sale.revenue|money }}.</p>{% endif %}
+</section>
+{% include "trading/returns.html" %}
+{% endblock %}

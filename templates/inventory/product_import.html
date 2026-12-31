@@ -1,0 +1,37 @@
+{% extends "base_app.html" %}
+{% load ui %}
+{% block title %}Import products | StockFlow{% endblock %}
+{% block content %}
+<div class="page-head">
+  <div>
+    <h1>Import products</h1>
+    <p>Add many products at once, or update prices, from an Excel file.</p>
+  </div>
+  <div class="page-actions"><a class="btn btn-outline" href="{% url 'product_import_template' %}" download>{% icon "download" 18 %}Download template</a></div>
+</div>
+{% if errors %}
+<section class="panel">
+  <h2>Nothing was imported</h2>
+  <p>Correct these {{ error_count }} problem{{ error_count|pluralize }} in the file, then upload it again.</p>
+  <ul class="problems">{% for error in errors %}<li>{{ error }}</li>{% endfor %}</ul>
+  {% if error_count > errors|length %}<p>Only the first {{ errors|length }} are shown.</p>{% endif %}
+</section>
+{% endif %}
+<form class="panel form-panel" method="post" enctype="multipart/form-data" data-submit-once>
+  {% csrf_token %}
+  {% include "partials/field.html" with field=form.file %}
+  <div class="form-actions">
+    <button class="btn btn-primary" type="submit">Import products</button>
+    <a class="btn btn-outline" href="{% url 'products' %}">Cancel</a>
+  </div>
+</form>
+<section class="panel form-panel">
+  <h2>How it works</h2>
+  <ul class="notes">
+    <li>The first row holds the column names: {{ columns|join:", " }}. Name, SKU and Selling price are required.</li>
+    <li>A new SKU adds a product. An existing SKU updates that product, and empty cells leave its details as they are.</li>
+    <li>Opening stock only works for new products. Without a warehouse name, it goes into your first warehouse.</li>
+    <li>If one row has a mistake, nothing is imported, so you never end up with half a file.</li>
+  </ul>
+</section>
+{% endblock %}

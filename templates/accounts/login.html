@@ -1,0 +1,22 @@
+{% extends "base_door.html" %}
+{% block title %}Sign In | StockFlow{% endblock %}
+{% block content %}
+<h1>Welcome back</h1>
+<p class="sfl__lead">Sign in to manage your stock and sales.</p>
+
+{% include "partials/door_notices.html" %}
+{% include "partials/google_button.html" %}
+<form method="post" action="{% url 'account_login' %}" data-submit-once>
+  {% csrf_token %}
+  {% if redirect_field_value %}<input type="hidden" name="{{ redirect_field_name }}" value="{{ redirect_field_value }}">{% endif %}
+  {% include "partials/door_field.html" with field=form.login label="Email" %}
+  {% include "partials/door_field.html" with field=form.password label="Password" password="password" %}
+  <div class="sfl-row">
+    <label class="sfl-remember"><input id="{{ form.remember.id_for_label }}" name="{{ form.remember.html_name }}" type="checkbox"{% if form.remember.value %} checked{% endif %}> Remember me</label>
+    <a class="sfl-link" href="{% url 'account_reset_password' %}">Forgot password?</a>
+  </div>
+  <button class="sfl-submit" type="submit">Sign in</button>
+</form>
+<p class="sfl__help">{% if registration_open %}New to StockFlow? <a class="sfl-link" href="{% url 'account_signup' %}">Create an account</a>{% else %}Need an account? Ask your administrator to add you.{% endif %}</p>
+{% if google_enabled %}<p class="sfl__small">By continuing with Google you accept the <a class="sfl-link" href="{% url 'terms' %}">Terms and Conditions</a>.</p>{% endif %}
+{% endblock %}

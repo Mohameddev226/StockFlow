@@ -1,0 +1,303 @@
+{% extends "base_public.html" %}
+{% load static ui %}
+{% block title %}StockFlow | Inventory Management System{% endblock %}
+{% block meta %}
+<meta name="description" content="StockFlow helps businesses manage products, monitor stock, organize warehouses and track purchases and sales from one inventory management platform.">
+<link rel="canonical" href="{{ request.scheme }}://{{ request.get_host }}{% url 'home' %}">
+<meta property="og:type" content="website">
+<meta property="og:title" content="StockFlow | Inventory Management System">
+<meta property="og:description" content="Manage products, stock, warehouses, purchases and sales from one platform.">
+<meta property="og:image" content="{{ request.scheme }}://{{ request.get_host }}{% static 'images/share.jpg' %}">
+<link rel="preload" href="{% static 'fonts/montserrat-latin.woff2' %}" as="font" type="font/woff2" crossorigin>
+{% endblock %}
+{% block content %}
+<section class="sf-hero" id="home" aria-labelledby="hero-title">
+  <div class="sf-hero__inner">
+    <div>
+      <h1 class="sf-hero__title" id="hero-title">Take Control of Your <span>Inventory.</span></h1>
+      <p class="sf-hero__text">Manage products, warehouses, purchases and sales, and see your stock and profit at any time.</p>
+      <div class="sf-hero__actions">
+        <a class="sf-btn sf-btn--main" href="{% url 'dashboard' %}">Go to dashboard</a>
+        <a class="sf-btn sf-btn--line" href="#features">See features</a>
+      </div>
+    </div>
+
+    <svg class="sf-hero__art" viewBox="-50 -40 690 696" role="img" aria-label="Boxes stacked in five rising columns like a bar chart, with a barcode scan on the top orange box">
+      <defs>
+        <g id="sf-blue"><path d="M0 0 60 35 0 70-60 35z" fill="#8BB8FF"/><path d="M-60 35 0 70V140L-60 105z" fill="#3F7DF2"/><path d="M60 35 0 70V140L60 105z" fill="#2158CC"/><path d="M-24 14 36 49V73L24 80V56L-36 21z" fill="#DCE9FF" opacity=".55"/><path d="M-48 80-22 95V117L-48 102z" fill="#E6EFFF"/></g>
+        <g id="sf-pale"><path d="M0 0 60 35 0 70-60 35z" fill="#F4F8FF"/><path d="M-60 35 0 70V140L-60 105z" fill="#C9DAF6"/><path d="M60 35 0 70V140L60 105z" fill="#9FB9E3"/><path d="M-24 14 36 49V73L24 80V56L-36 21z" fill="#3F7DF2" opacity=".5"/><path d="M-48 80-22 95V117L-48 102z" fill="#3F7DF2"/></g>
+        <g id="sf-orange"><path d="M0 0 60 35 0 70-60 35z" fill="#FFCB66"/><path d="M-60 35 0 70V140L-60 105z" fill="#F59E0B"/><path d="M60 35 0 70V140L60 105z" fill="#CF7C06"/><path d="M-24 14 36 49V73L24 80V56L-36 21z" fill="#FFF1D2" opacity=".75"/><path d="M-48 80-22 95V117L-48 102z" fill="#FFFFFF"/></g>
+      </defs>
+      <!-- warehouse floor -->
+      <path d="M-42 545 102 629 618 328V344L102 645-42 561z" fill="#0A1B33"/>
+      <path d="M-42 545 474 244 618 328 102 629z" fill="#1B3B68"/>
+      <path d="M91 609 575 327" stroke="#F59E0B" stroke-width="5" stroke-dasharray="26 16" fill="none"/>
+      <!-- scan frame -->
+      <path d="M394 22V-14H430M518-14H554V22M554 124V160H518M394 124V160H430" stroke="#FFFFFF" stroke-width="4" fill="none"/>
+      <!-- box columns, back to front -->
+      <g class="sf-col" style="animation-delay:.48s"><use href="#sf-blue" x="474" y="216"/><use href="#sf-pale" x="474" y="146"/><use href="#sf-blue" x="474" y="76"/><use href="#sf-orange" x="474" y="6"/></g>
+      <g class="sf-col" style="animation-delay:.36s"><use href="#sf-blue" x="378" y="272"/><use href="#sf-blue" x="378" y="202"/><use href="#sf-pale" x="378" y="132"/></g>
+      <g class="sf-col" style="animation-delay:.24s"><use href="#sf-pale" x="282" y="328"/><use href="#sf-blue" x="282" y="258"/></g>
+      <g class="sf-col" style="animation-delay:.12s"><use href="#sf-blue" x="186" y="384"/><use href="#sf-blue" x="186" y="314"/></g>
+      <g class="sf-col"><use href="#sf-pale" x="90" y="440"/></g>
+      <!-- barcode card -->
+      <path d="M292 56H388" stroke="#F59E0B" stroke-width="3" stroke-dasharray="3 8" stroke-linecap="round"/>
+      <rect x="46" y="-6" width="240" height="126" rx="12" fill="#FFFFFF"/>
+      <path d="M66 14h4v62h-4zM73 14h2v62h-2zM79 14h6v62h-6zM88 14h2v62h-2zM93 14h3v62h-3zM100 14h7v62h-7zM110 14h2v62h-2zM115 14h4v62h-4zM123 14h2v62h-2zM128 14h6v62h-6zM137 14h3v62h-3zM144 14h2v62h-2zM149 14h5v62h-5zM158 14h2v62h-2zM163 14h7v62h-7zM173 14h3v62h-3zM180 14h2v62h-2zM185 14h4v62h-4zM193 14h6v62h-6zM202 14h2v62h-2zM207 14h3v62h-3zM214 14h2v62h-2zM219 14h6v62h-6zM229 14h4v62h-4zM236 14h2v62h-2zM242 14h3v62h-3zM248 14h6v62h-6zM258 14h2v62h-2zM263 14h3v62h-3z" fill="#0F2747"/>
+      <text x="166" y="104" text-anchor="middle" font-family="Inter, sans-serif" font-size="18" font-weight="500" letter-spacing="2.5" fill="#0F2747">00153456089478</text>
+    </svg>
+  </div>
+</section>
+
+<div class="sf-flow">
+  <ul class="sf-flow__list">
+    <li class="sf-flow__item"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 20 7.500v9L12 21l-8-4.500v-9zM4 7.500l8 4.500 8-4.500M12 12v9"/></svg><strong>Products</strong><span>Every item in one list</span></li>
+    <li class="sf-flow__item"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 21V9l9-5 9 5v12M7 21v-8h10v8M7 17h10"/></svg><strong>Warehouses</strong><span>Stock in each location</span></li>
+    <li class="sf-flow__item"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v11M7.500 10 12 14.500 16.500 10M4 15v5h16v-5"/></svg><strong>Purchases</strong><span>What comes in</span></li>
+    <li class="sf-flow__item"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 14.500V3.500M7.500 8 12 3.500 16.500 8M4 15v5h16v-5"/></svg><strong>Sales</strong><span>What goes out</span></li>
+    <li class="sf-flow__item sf-flow__item--profit"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 20v-5M10 20v-8M15 20V9M20 20V4"/></svg><strong>Profit</strong><span>What you keep</span></li>
+  </ul>
+</div>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+  <g id="fx-blue"><path d="M0 0 60 35 0 70-60 35z" fill="#8BB8FF"/><path d="M-60 35 0 70V140L-60 105z" fill="#3F7DF2"/><path d="M60 35 0 70V140L60 105z" fill="#2158CC"/><path d="M-24 14 36 49V73L24 80V56L-36 21z" fill="#DCE9FF" opacity=".55"/><path d="M-48 80-22 95V117L-48 102z" fill="#E6EFFF"/></g>
+  <g id="fx-pale"><path d="M0 0 60 35 0 70-60 35z" fill="#FFFFFF"/><path d="M-60 35 0 70V140L-60 105z" fill="#BCD0F2"/><path d="M60 35 0 70V140L60 105z" fill="#90ADDD"/><path d="M-24 14 36 49V73L24 80V56L-36 21z" fill="#3F7DF2" opacity=".5"/><path d="M-48 80-22 95V117L-48 102z" fill="#3F7DF2"/></g>
+  <g id="fx-orange"><path d="M0 0 60 35 0 70-60 35z" fill="#FFCB66"/><path d="M-60 35 0 70V140L-60 105z" fill="#F59E0B"/><path d="M60 35 0 70V140L60 105z" fill="#CF7C06"/><path d="M-24 14 36 49V73L24 80V56L-36 21z" fill="#FFF1D2" opacity=".75"/><path d="M-48 80-22 95V117L-48 102z" fill="#FFFFFF"/></g>
+  <g id="fx-floor"><path d="M28 235 130 295 358 162V174L130 307 28 247z" fill="#B4C8E6"/><path d="M28 235 256 102 358 162 130 295z" fill="#DCE7F7"/></g>
+  </defs>
+</svg>
+
+<section class="sff sff--how" id="how-it-works" aria-labelledby="how-title">
+  <div class="sff__inner">
+    <h2 class="sff__heading" id="how-title">How It Works</h2>
+    <ol class="sff-steps">
+      <li class="sff-step">
+        <svg class="sff-step__art" viewBox="10 -40 366 352" aria-hidden="true">
+          <use href="#fx-floor"/>
+          <path d="M226 95 274 123V179L226 207 178 179V123zM178 123 226 151 274 123M226 151V207" fill="none" stroke="#2563EB" stroke-width="3" stroke-dasharray="7 6" stroke-linejoin="round"/>
+          <use href="#fx-blue" transform="translate(133 149) scale(.8)"/>
+          <circle cx="226" cy="151" r="22" fill="#F59E0B"/><path d="M216 151H236M226 141V161" stroke="#0F2747" stroke-width="4.500" stroke-linecap="round"/>
+        </svg>
+        <div class="sff-step__row"><span class="sff-step__num">1</span><span class="sff-step__line" aria-hidden="true"></span></div>
+        <h3 class="sff-step__title">Add Products</h3>
+        <p class="sff-step__text">Register products, categories, prices and quantities.</p>
+      </li>
+      <li class="sff-step">
+        <svg class="sff-step__art" viewBox="10 -40 366 352" aria-hidden="true">
+          <use href="#fx-floor"/>
+          <path d="M163 170 256 116 334 161.500 241 216z" fill="#FFFFFF" stroke="#F59E0B" stroke-width="4" stroke-linejoin="round"/>
+          <path d="M52 235 145 181 223 226 130 280.500z" fill="#FFFFFF" stroke="#2563EB" stroke-width="4" stroke-linejoin="round"/>
+          <use href="#fx-pale" transform="translate(248.500 82) scale(.8)"/><use href="#fx-pale" transform="translate(248.500 26) scale(.8)"/><use href="#fx-orange" transform="translate(248.500 -30) scale(.8)"/>
+          <use href="#fx-blue" transform="translate(137.500 146.500) scale(.8)"/><use href="#fx-blue" transform="translate(137.500 90.500) scale(.8)"/>
+        </svg>
+        <div class="sff-step__row"><span class="sff-step__num">2</span><span class="sff-step__line" aria-hidden="true"></span></div>
+        <h3 class="sff-step__title">Organize Inventory</h3>
+        <p class="sff-step__text">Assign products to warehouses and monitor stock.</p>
+      </li>
+      <li class="sff-step">
+        <svg class="sff-step__art" viewBox="10 -40 366 352" aria-hidden="true">
+          <use href="#fx-floor"/>
+          <path d="M200 194 294 139M262 138.500 298 137 293 159" fill="none" stroke="#F59E0B" stroke-width="10" stroke-linejoin="round" stroke-linecap="round"/>
+          <use href="#fx-blue" transform="translate(190 116) scale(.8)"/>
+          <path d="M78 265 144 227M112 226.500 148 225 143 247" fill="none" stroke="#2563EB" stroke-width="10" stroke-linejoin="round" stroke-linecap="round"/>
+        </svg>
+        <div class="sff-step__row"><span class="sff-step__num">3</span><span class="sff-step__line" aria-hidden="true"></span></div>
+        <h3 class="sff-step__title">Manage Transactions</h3>
+        <p class="sff-step__text">Record purchases, sales and returns.</p>
+      </li>
+      <li class="sff-step">
+        <svg class="sff-step__art" viewBox="10 -40 366 352" aria-hidden="true">
+          <use href="#fx-floor"/>
+          <use href="#fx-blue" transform="translate(253 79) scale(.8)"/><use href="#fx-blue" transform="translate(253 23) scale(.8)"/><use href="#fx-orange" transform="translate(253 -33) scale(.8)"/>
+          <use href="#fx-blue" transform="translate(184 119.500) scale(.8)"/><use href="#fx-pale" transform="translate(184 63.500) scale(.8)"/>
+          <use href="#fx-pale" transform="translate(115 160) scale(.8)"/>
+        </svg>
+        <div class="sff-step__row"><span class="sff-step__num">4</span></div>
+        <h3 class="sff-step__title">Monitor Performance</h3>
+        <p class="sff-step__text">Review reports and business analytics.</p>
+      </li>
+    </ol>
+  </div>
+</section>
+
+<section class="sff sff--all" id="features" aria-labelledby="features-title">
+  <div class="sff__inner">
+    <h2 class="sff__heading" id="features-title">Everything You Need to Manage Your Inventory.</h2>
+    <div class="sff-panels">
+      <div class="sff-panel sff-panel--have">
+        <h3>Know what you <span>have</span></h3>
+        <ul>
+          <li class="sff-item"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 20 7.500v9L12 21l-8-4.500v-9zM4 7.500l8 4.500 8-4.500M12 12v9M8 5.250l8 4.500"/></svg><h4>Product Management</h4><p>Organize products, categories, SKUs and barcodes.</p></li>
+          <li class="sff-item"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.500 16.500 5v5L12 12.500 7.500 10V5zM7.500 11.500 12 14v5l-4.500 2.500L3 19v-5zM16.500 11.500 21 14v5l-4.500 2.500L12 19v-5zM7.500 5 12 7.500 16.500 5M12 7.500v5M3 14l4.500 2.500L12 14l4.500 2.500L21 14M7.500 16.500v5M16.500 16.500v5"/></svg><h4>Inventory Tracking</h4><p>Monitor stock quantities and stock movements.</p></li>
+          <li class="sff-item"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 21V9l9-5 9 5v12M7 21v-9h10v9M7 15h10M7 18h10"/></svg><h4>Multiple Warehouses</h4><p>Manage inventory across different storage locations.</p></li>
+          <li class="sff-item"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5v14M7 5v14M10 5v14M14 5v14M18 5v14M21 5v14"/></svg><h4>Barcode Support</h4><p>Identify and manage products using barcodes.</p></li>
+        </ul>
+      </div>
+      <div class="sff-panel sff-panel--earn">
+        <h3>Know what you earn</h3>
+        <ul>
+          <li class="sff-item"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 17.500H2.500v-12h11v12H9M13.500 9H18l3.500 4v4.500H19M15 17.500h-1.500M9 17.500a2 2 0 1 1-4 0 2 2 0 0 1 4 0zM19 17.500a2 2 0 1 1-4 0 2 2 0 0 1 4 0z"/></svg><h4>Purchase Management</h4><p>Manage suppliers, purchase orders and received goods.</p></li>
+          <li class="sff-item"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2.500 4H5l2.500 11.500h11L21 7.500H5.800M10 19.500a1.250 1.250 0 1 1-2.500 0 1.250 1.250 0 0 1 2.500 0zM18.500 19.500a1.250 1.250 0 1 1-2.500 0 1.250 1.250 0 0 1 2.500 0z"/></svg><h4>Sales Management</h4><p>Record sales and automatically update inventory.</p></li>
+          <li class="sff-item"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8.500 4 3.500 9l5 5M3.500 9H15a5.500 5.500 0 0 1 0 11h-4"/></svg><h4>Returns Management</h4><p>Manage customer returns and supplier returns.</p></li>
+          <li class="sff-item"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.500 3.500v17h17M8 16.500v-4M12.500 16.500V7M17 16.500v-6.500"/></svg><h4>Reports &amp; Analytics</h4><p>Monitor inventory performance and generate reports.</p></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+  <section class="sfp">
+    <div class="sfp__inner">
+      <h2 class="sfp__heading">See the whole business on one page</h2>
+      <p class="sfp__lead">Today's sales, profit, low stock and your <span class="text-nowrap">best-selling</span> products. Shown here with sample data.</p>
+
+      {# A picture of the dashboard made with HTML. The numbers are sample data. #}
+      <div class="sfp-app" role="img" aria-label="StockFlow dashboard with total sales, net profit, stock value and a short list of things that need attention">
+        <div class="sfp-nav">
+          <div class="sfp-nav__logo"><svg viewBox="0 0 44 48"><path d="M22 1 43 12 22 23 1 12z" fill="#1D4ED8"/><path d="M1 15 20.500 25.500V47L1 36.500z" fill="#60A5FA"/><path d="M43 15 23.500 25.500V47L43 36.500z" fill="#3B82F6"/></svg><span>Stock<b>Flow</b></span></div>
+            <span class="sfp-nav__item is-active"><svg viewBox="0 0 24 24"><path d="M4 4h7v7H4zM13 4h7v4h-7zM13 11h7v9h-7zM4 14h7v6H4z"/></svg>Dashboard</span>
+            <span class="sfp-nav__item"><svg viewBox="0 0 24 24"><path d="M12 3 20 7.500v9L12 21l-8-4.500v-9zM4 7.500l8 4.500 8-4.500M12 12v9"/></svg>Products</span>
+            <span class="sfp-nav__item"><svg viewBox="0 0 24 24"><path d="M3 21V9l9-5 9 5v12M7 21v-8h10v8M7 17h10"/></svg>Warehouses</span>
+            <span class="sfp-nav__item"><svg viewBox="0 0 24 24"><path d="M12 3v11M7.500 10 12 14.500 16.500 10M4 15v5h16v-5"/></svg>Purchases</span>
+            <span class="sfp-nav__item"><svg viewBox="0 0 24 24"><path d="M12 14.500V3.500M7.500 8 12 3.500 16.500 8M4 15v5h16v-5"/></svg>Sales</span>
+            <span class="sfp-nav__item"><svg viewBox="0 0 24 24"><path d="M3.500 3.500v17h17M8 16.500v-4M12.500 16.500V7M17 16.500v-6.500"/></svg>Reports</span>
+        </div>
+
+        <div class="sfp-main">
+          <div class="sfp-top">
+            <div>
+              <div class="sfp-top__name">Welcome, Amal</div>
+              <div class="sfp-top__date">Dec 29, 2026</div>
+            </div>
+            <div class="sfp-top__actions"><span class="sfp-pill">Record Sale</span><span class="sfp-pill sfp-pill--main">Add Product</span></div>
+          </div>
+
+          <div class="sfp-grid">
+            <div class="sfp-card">
+              <div class="sfp-label">Total sales, last 7 days</div>
+              <div class="sfp-sales"><span class="sfp-value sfp-value--big">$2,500</span><span class="sfp-note"><b>↑ 104%</b> vs previous 7 days</span></div>
+              {# flex-grow is each part's share of total sales, in percent #}
+              <div class="sfp-bar"><span class="sfp-cost" style="flex-grow:70"></span><span class="sfp-expenses" style="flex-grow:2"></span><span class="sfp-profit" style="flex-grow:28"></span></div>
+              <div class="sfp-key">
+                <div><i class="sfp-cost"></i>Cost of goods<b>$1,750</b></div>
+                <div><i class="sfp-expenses"></i>Expenses<b>$50</b></div>
+                <div><i class="sfp-profit"></i>Net profit<b>$700</b></div>
+              </div>
+            </div>
+
+            <div class="sfp-stack">
+              <div class="sfp-card sfp-card--today">
+                <div class="sfp-label">Today's sales</div>
+                <div class="sfp-value">$935</div>
+                <div class="sfp-note"><b>↑ 37%</b> vs yesterday by this time</div>
+              </div>
+              <div class="sfp-card">
+                <div class="sfp-label">Purchases</div>
+                <div class="sfp-value">$1,393</div>
+                <div class="sfp-note">received in the last 7 days</div>
+              </div>
+            </div>
+
+            <div class="sfp-card"><div class="sfp-stock">
+              <div>
+                <div class="sfp-label">Stock value, 12 products</div>
+                <div class="sfp-value">$47,761</div>
+                <div class="sfp-note">789 units at cost price</div>
+              </div>
+              <div>
+                {# one box for each product: blue = well stocked, orange = low, dashed = out of stock #}
+                <svg viewBox="0 -2 800 304">
+                <defs>
+                <g id="pv-blue"><path d="M0 0 60 35 0 70-60 35z" fill="#8BB8FF"/><path d="M-60 35 0 70V140L-60 105z" fill="#3F7DF2"/><path d="M60 35 0 70V140L60 105z" fill="#2158CC"/><path d="M-24 14 36 49V73L24 80V56L-36 21z" fill="#DCE9FF" opacity=".55"/></g>
+                </defs>
+                <use href="#pv-blue" x="60" y="0"/><use href="#pv-blue" x="196" y="0"/><use href="#pv-blue" x="332" y="0"/><use href="#pv-blue" x="468" y="0"/><use href="#pv-blue" x="604" y="0"/><use href="#pv-blue" x="740" y="0"/>
+                <use href="#pv-blue" x="60" y="160"/><use href="#pv-blue" x="196" y="160"/><use href="#pv-blue" x="332" y="160"/><use href="#pv-blue" x="468" y="160"/>
+                <g transform="translate(604 160)"><path d="M0 0 60 35 0 70-60 35z" fill="#FFCB66"/><path d="M-60 35 0 70V140L-60 105z" fill="#F59E0B"/><path d="M60 35 0 70V140L60 105z" fill="#CF7C06"/><path d="M-24 14 36 49V73L24 80V56L-36 21z" fill="#FFF1D2" opacity=".75"/></g>
+                <path d="M740 162 798 196V264L740 298 682 264V196zM682 196 740 230 798 196M740 230V298" fill="none" stroke="#64748B" stroke-width="4" stroke-dasharray="9 8" stroke-linejoin="round"/>
+                </svg>
+                <div class="sfp-note">10 well stocked, 1 low, 1 out of stock</div>
+              </div>
+            </div></div>
+
+            <div class="sfp-card">
+              <div class="sfp-todo__title">Needs your attention</div>
+              <div class="sfp-todo__row"><b>1</b>product low in stock</div>
+              <div class="sfp-todo__row"><b>1</b>product out of stock</div>
+              <div class="sfp-todo__row"><b>1</b>order waiting for goods</div>
+              <div class="sfp-todo__row"><b>3</b>sales not paid yet</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</section>
+
+<div class="sfc">
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <defs>
+    <g id="ct-blue"><path d="M0 14H60V64H0z" fill="#3F7DF2"/><path d="M0 14 14 0H74L60 14z" fill="#8BB8FF"/><path d="M60 14 74 0V50L60 64z" fill="#2158CC"/><path d="M25 14 39 0H49L35 14V30H25z" fill="#DCE9FF" opacity=".6"/><path d="M8 44H24V56H8z" fill="#E6EFFF"/></g>
+    <g id="ct-pale"><path d="M0 14H60V64H0z" fill="#BCD0F2"/><path d="M0 14 14 0H74L60 14z" fill="#E3ECFB"/><path d="M60 14 74 0V50L60 64z" fill="#90ADDD"/><path d="M25 14 39 0H49L35 14V30H25z" fill="#3F7DF2" opacity=".5"/><path d="M8 44H24V56H8z" fill="#3F7DF2"/></g>
+    <g id="ct-orange"><path d="M0 14H60V64H0z" fill="#F59E0B"/><path d="M0 14 14 0H74L60 14z" fill="#FFCB66"/><path d="M60 14 74 0V50L60 64z" fill="#CF7C06"/><path d="M25 14 39 0H49L35 14V30H25z" fill="#FFF1D2" opacity=".75"/><path d="M8 44H24V56H8z" fill="#FFFFFF"/></g>
+    <g id="ct-iso"><path d="M0 0 60 35 0 70-60 35z" fill="#8BB8FF"/><path d="M-60 35 0 70V140L-60 105z" fill="#3F7DF2"/><path d="M60 35 0 70V140L60 105z" fill="#2158CC"/><path d="M-24 14 36 49V73L24 80V56L-36 21z" fill="#DCE9FF" opacity=".55"/></g>
+    </defs>
+  </svg>
+
+  <section class="sfc-about" id="about" aria-labelledby="about-title">
+    <div class="sfc__inner">
+      <div>
+        <h2 class="sfc__heading" id="about-title">About StockFlow</h2>
+        <p class="sfc-about__text">StockFlow is an inventory management platform designed to help businesses organize their products, manage warehouses, monitor stock movements and handle everyday inventory operations efficiently.</p>
+      </div>
+      <div class="sfc-rack">
+        <ul class="sfc-rack__bays">
+          <li class="sfc-bay"><svg viewBox="0 0 74 64" aria-hidden="true"><use href="#ct-blue"/></svg><span>Better inventory visibility</span></li>
+          <li class="sfc-bay"><svg viewBox="0 0 74 64" aria-hidden="true"><use href="#ct-pale"/></svg><span>Reduced manual recordkeeping</span></li>
+          <li class="sfc-bay"><svg viewBox="0 0 74 64" aria-hidden="true"><use href="#ct-pale"/></svg><span>Improved stock accuracy</span></li>
+          <li class="sfc-bay"><svg viewBox="0 0 74 64" aria-hidden="true"><use href="#ct-orange"/></svg><span>Organized warehouse operations</span></li>
+          <li class="sfc-bay"><svg viewBox="0 0 74 64" aria-hidden="true"><use href="#ct-blue"/></svg><span>Faster transaction processing</span></li>
+          <li class="sfc-bay"><svg viewBox="0 0 74 64" aria-hidden="true"><use href="#ct-blue"/></svg><span>Better business reporting</span></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="sfc-contact" id="contact" aria-labelledby="contact-title">
+    <div class="sfc__inner">
+      <div class="sfc-parcel">
+        <div class="sfc-parcel__info">
+          <h2 class="sfc__heading" id="contact-title">Contact</h2>
+          <p>Ask about StockFlow or about access for your team. Replies go to the email address you enter.</p>
+          {% if contact_details.email or contact_details.phone or contact_details.address %}
+          <address>
+            {% if contact_details.email %}<div class="sfc-place">{% icon "mail" 24 %}<a href="mailto:{{ contact_details.email }}">{{ contact_details.email }}</a></div>{% endif %}
+            {% if contact_details.phone %}<div class="sfc-place">{% icon "phone" 24 %}<a href="tel:{{ contact_details.phone|cut:' ' }}">{{ contact_details.phone }}</a></div>{% endif %}
+            {% if contact_details.address %}<div class="sfc-place"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21.5c4.5-4.6 7-8.200 7-11.500a7 7 0 1 0-14 0c0 3.300 2.500 6.900 7 11.500zM14.500 10a2.500 2.500 0 1 1-5 0 2.500 2.500 0 0 1 5 0z"/></svg><span>{{ contact_details.address }}</span></div>{% endif %}
+          </address>
+          {% endif %}
+          <svg class="sfc-parcel__box" viewBox="-64 -4 192 148" aria-hidden="true"><use href="#ct-iso"/></svg>
+        </div>
+
+        <form class="sfc-parcel__label" method="post" action="{% url 'contact' %}#contact">
+          {% csrf_token %}
+          <div class="sfc-strip" aria-hidden="true"><svg viewBox="0 0 190 44"><path d="M0 0h4v44H0zM7 0h2v44H7zM13 0h6v44h-6zM22 0h2v44h-2zM27 0h3v44h-3zM34 0h7v44h-7zM44 0h2v44h-2zM49 0h4v44h-4zM57 0h2v44h-2zM62 0h6v44h-6zM71 0h3v44h-3zM78 0h2v44h-2zM83 0h5v44h-5zM92 0h2v44h-2zM97 0h7v44h-7zM107 0h3v44h-3zM114 0h2v44h-2zM119 0h4v44h-4zM127 0h6v44h-6zM136 0h2v44h-2zM141 0h3v44h-3zM148 0h2v44h-2zM153 0h6v44h-6zM163 0h4v44h-4zM170 0h2v44h-2zM176 0h3v44h-3zM182 0h6v44h-6z"/></svg><svg viewBox="0 0 44 48" aria-hidden="true"><path d="M22 1 43 12 22 23 1 12z" fill="#1D4ED8"/><path d="M1 15 20.5 25.5V47L1 36.5z" fill="#60A5FA"/><path d="M43 15 23.5 25.5V47L43 36.5z" fill="#3B82F6"/></svg></div>
+          {% include "partials/notices.html" %}
+          <div class="sfc-fields">
+            {% for field in form %}{% if field.name != "website" %}
+            <div class="sfc-field{% if field.name == "subject" or field.name == "message" %} sfc-field--wide{% endif %}">
+              <label for="{{ field.id_for_label }}">{{ field.label }}</label>
+              {{ field }}
+              {% if field.errors %}<p class="sfc-error" id="{{ field.auto_id }}_error">{% icon "circle-alert" 18 %}<span>{{ field.errors|join:" " }}</span></p>{% endif %}
+            </div>
+            {% endif %}{% endfor %}
+          </div>
+          <div class="visually-hidden" aria-hidden="true">{{ form.website.label_tag }}{{ form.website }}</div>
+          <button class="sfc-send" type="submit">Send Message</button>
+        </form>
+      </div>
+    </div>
+  </section>
+
+
+</div>
+{% endblock %}
+{% block footer %}{% include "partials/footer.html" %}{% endblock %}

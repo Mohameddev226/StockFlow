@@ -1,0 +1,63 @@
+{% extends "base_app.html" %}
+{% load static ui %}
+{% block title %}{{ title }} | StockFlow{% endblock %}
+{% block js %}{{ block.super }}<script src="{% static 'js/lines.js' %}" defer></script>{% endblock %}
+{% block content %}
+<div class="page-head">
+  <div>
+    <h1>{{ title }}</h1>
+    <p>{{ intro }}</p>
+  </div>
+</div>
+{% if blocked %}
+<div class="panel empty">
+  <p>{{ blocked }}</p>
+  {% if blocked_url %}<a class="btn btn-primary" href="{{ blocked_url }}">{{ blocked_label }}</a>{% endif %}
+</div>
+{% elif not product_data %}
+<div class="panel empty">
+  <p>There are no products yet. They have to be added first.</p>
+  <a class="btn btn-outline" href="{% url 'products' %}">View products</a>
+</div>
+{% else %}
+<form method="post" action="{{ request.path }}" data-submit-once data-lines data-stock-field="{{ stock_field }}" data-currency="{{ currency }}">
+  {% csrf_token %}
+  {{ lines.management_form }}
+  <section class="panel">
+    <div class="form-grid form-grid-wide">
+      {% for field in form %}{% include "partials/field.html" %}{% endfor %}
+    </div>
+  </section>
+  <section class="panel panel-flush">
+    <div class="lines-head">
+      <h2>Products</h2>
+      <div class="lines-scan" data-scan hidden>
+        <label for="scan">Barcode or SKU</label>
+        <input class="form-control" id="scan" autocomplete="off" aria-describedby="scan-result">
+        <button class="btn btn-outline" type="button">Add</button>
+        <p id="scan-result" role="status"></p>
+      </div>
+    </div>
+    {% for error in lines.non_form_errors %}<p class="field-error lines-error">{{ error }}</p>{% endfor %}
+    <table class="data-table lines-table">
+      <thead>
+        <tr><th scope="col">Product</th><th scope="col" class="num">Quantity</th>{% if amount_name %}<th scope="col" class="num">{{ amount_label }}</th><th scope="col" class="num">Total</th>{% endif %}<th scope="col"><span class="visually-hidden">Remove</span></th></tr>
+      </thead>
+      <tbody data-rows>
+        {% for line in lines %}{% include "core/line_row.html" %}{% endfor %}
+      </tbody>
+    </table>
+    <div class="lines-foot">
+      <button class="btn btn-outline" type="button" data-add hidden>{% icon "plus" 18 %}Add another product</button>
+      {% if amount_name %}<p>Total <strong><output data-total></output></strong></p>{% endif %}
+    </div>
+    <template data-empty-row>{% include "core/line_row.html" with line=lines.empty_form %}</template>
+    {{ product_data|json_script:"product-data" }}
+  </section>
+  <div class="form-actions">
+    <button class="btn btn-primary" type="submit">{{ submit_label }}</button>
+    <a class="btn btn-outline" href="{{ cancel_url }}">Cancel</a>
+  </div>
+</form>
+{% endif %}
+{% endblock %}

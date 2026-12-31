@@ -1,0 +1,9 @@
+{# One field: field, label, and optionally password (its name for the Show button), wide, minlength. A typed password is never sent back. #}
+<div class="sfl-field{% if wide %} sfl-field--wide{% endif %}">
+  <label class="sfl-label" for="{{ field.id_for_label }}">{{ label }}</label>
+  {% if password %}<div class="sfl-password">{% endif %}
+  <input class="sfl-input" id="{{ field.id_for_label }}" name="{{ field.html_name }}"{% if not field.field.widget.attrs.type %} type="{{ field.field.widget.input_type }}"{% endif %}{% for name, value in field.field.widget.attrs.items %}{% if name != "class" %} {{ name }}="{{ value }}"{% endif %}{% endfor %}{% if minlength %} minlength="{{ minlength }}"{% endif %}{% if not password and field.value %} value="{{ field.value }}"{% endif %}{% if field.help_text or field.errors %} aria-describedby="{% if field.help_text %}{{ field.auto_id }}_helptext{% endif %}{% if field.help_text and field.errors %} {% endif %}{% if field.errors %}{{ field.auto_id }}_error{% endif %}"{% endif %}{% if field.errors %} aria-invalid="true"{% endif %}{% if field.field.required %} required{% endif %}>
+  {% if password %}<button type="button" data-name="{{ password }}" aria-label="Show {{ password }}" hidden>Show</button>
+  </div>{% endif %}
+  {% if field.errors %}<span class="sfl-error" id="{{ field.auto_id }}_error">{{ field.errors|join:" " }}</span>{% endif %}
+</div>

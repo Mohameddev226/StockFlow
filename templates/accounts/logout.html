@@ -1,0 +1,11 @@
+{% extends "base_auth.html" %}
+{% block title %}Sign Out | StockFlow{% endblock %}
+{% block content %}
+<h1>Sign out of StockFlow?</h1>
+<p class="auth-intro">You are signed in as {{ user.email }}.</p>
+<form method="post" data-submit-once>
+  {% csrf_token %}
+  <button type="submit" class="btn btn-primary btn-block">Sign Out</button>
+</form>
+<p class="auth-switch"><a href="{% url 'dashboard' %}">Back to dashboard</a></p>
+{% endblock %}

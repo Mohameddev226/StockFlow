@@ -1,0 +1,10 @@
+{% load ui %}
+{% for message in messages %}
+<div class="notice notice-{{ message.level_tag }}" role="status">
+  {% if message.level_tag == "success" %}{% icon "circle-check" 18 %}{% elif message.level_tag == "info" %}{% icon "info" 18 %}{% else %}{% icon "circle-alert" 18 %}{% endif %}
+  <p>{{ message }}</p>
+</div>
+{% endfor %}
+{% for error in form.non_field_errors %}
+<div class="notice notice-error" role="alert">{% icon "circle-alert" 18 %}<p>{{ error }}</p></div>
+{% endfor %}

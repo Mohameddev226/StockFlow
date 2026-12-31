@@ -1,0 +1,38 @@
+{% extends "base_app.html" %}
+{% block title %}{{ title }} | StockFlow{% endblock %}
+{% block content %}
+<div class="page-head">
+  <div>
+    <h1>{{ title }}, {{ document }}</h1>
+    <p>{{ intro }}</p>
+  </div>
+</div>
+<form method="post" data-submit-once>
+  {% csrf_token %}
+  <section class="panel panel-flush">
+    <table class="data-table lines-table">
+      <thead><tr><th scope="col">Product</th><th scope="col" class="num">{{ limit_label }}</th><th scope="col" class="num">Quantity now</th></tr></thead>
+      <tbody>
+        {% for line, limit, field in form.rows %}
+        <tr>
+          <td><strong>{{ line.product }}</strong><span class="sub">{{ line.product.sku }}</span></td>
+          <td data-label="{{ limit_label }}" class="num"><span>{{ limit }} {{ line.product.unit.abbreviation }}</span></td>
+          <td data-label="Quantity now" class="num">
+            <div class="line-cell">
+              <label class="visually-hidden" for="{{ field.id_for_label }}">{{ field.label }}</label>
+              {{ field }}
+              {% if field.errors %}<p class="field-error">{{ field.errors|join:" " }}</p>{% endif %}
+            </div>
+          </td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </section>
+  {% if form.reason %}<section class="panel form-panel">{% include "partials/field.html" with field=form.reason %}</section>{% endif %}
+  <div class="form-actions">
+    <button class="btn btn-primary" type="submit">{{ submit_label }}</button>
+    <a class="btn btn-outline" href="{{ document.get_absolute_url }}">Cancel</a>
+  </div>
+</form>
+{% endblock %}

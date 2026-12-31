@@ -1,0 +1,18 @@
+{% extends "base_app.html" %}
+{% load ui %}
+{% block title %}Reports & Analytics | StockFlow{% endblock %}
+{% block content %}
+<div class="page-head"><div><h1>Reports &amp; analytics</h1><p>Every report can be downloaded as an Excel file.</p></div></div>
+<div class="report-list">
+  {% for report in reports %}
+  <a class="panel" href="{% url 'report' report.slug %}">
+    {% icon report.icon 22 %}
+    <span><strong>{{ report.title }}</strong>{{ report.intro }}</span>
+  </a>
+  {% endfor %}
+  <a class="panel" href="{% url 'stock_movements' %}">
+    {% icon "arrow-left-right" 22 %}
+    <span><strong>Stock movements</strong>Every change in stock, with filters by type, warehouse and date.</span>
+  </a>
+</div>
+{% endblock %}

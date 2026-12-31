@@ -1,0 +1,40 @@
+{% extends "base_app.html" %}
+{% load humanize static ui %}
+{% block title %}{{ report.title }} | StockFlow{% endblock %}
+{% block css %}{{ block.super }}<link rel="stylesheet" href="{% static 'css/chart.css' %}">{% endblock %}
+{% block js %}{{ block.super }}{% if series %}<script src="{% static 'js/chart.js' %}" defer></script>{% endif %}{% endblock %}
+{% block content %}
+<div class="page-head">
+  <div>
+    <h1>{{ report.title }}</h1>
+    <p>{{ report.intro }}</p>
+  </div>
+</div>
+<nav class="tabs" aria-label="Reports">
+  {% for item in reports %}<a href="{% url 'report' item.slug %}"{% if item.slug == report.slug %} aria-current="page"{% endif %}>{{ item.title }}</a>{% endfor %}
+</nav>
+<form class="filters">
+  {% for field in form %}
+  <div><label for="{{ field.id_for_label }}">{{ field.label }}</label>{{ field }}{% if field.errors %}<p class="field-error">{{ field.errors|join:" " }}</p>{% endif %}</div>
+  {% endfor %}
+  <div class="filter-buttons">
+    {% if form.fields %}<button class="btn btn-outline" type="submit">Apply</button>{% endif %}
+    {% if table.rows %}<a class="btn btn-outline" href="{% querystring format='xlsx' %}" download>{% icon "download" 18 %}Excel</a>{% endif %}
+  </div>
+</form>
+{% if series %}
+<section class="panel">
+  <h2 id="sales-title">Sales and profit per day</h2>
+  {% include "partials/sales_chart.html" %}
+</section>
+{% endif %}
+{% if table.rows %}
+<div class="panel panel-flush">
+  {% include "partials/table.html" %}
+  {% if hidden %}<p class="table-note">{{ hidden|intcomma }} more rows are in the Excel file.</p>{% endif %}
+</div>
+{% if report.has_dates %}<p class="page-note">{{ report.note }}</p>{% endif %}
+{% else %}
+<div class="panel empty"><p>{% if report.slug == "low-stock" %}Every product is above its low stock level.{% else %}There is nothing to report for this choice.{% endif %}</p></div>
+{% endif %}
+{% endblock %}

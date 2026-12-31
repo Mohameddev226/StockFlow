@@ -1,0 +1,56 @@
+{% extends "base_app.html" %}
+{% load humanize ui %}
+{% block title %}{{ title }} | StockFlow{% endblock %}
+{% block content %}
+<div class="page-head">
+  <div>
+    <h1>{{ title }}</h1>
+    {% if intro %}<p>{{ intro }}</p>{% endif %}
+  </div>
+  {% if buttons %}
+  <div class="page-actions">
+    {% for label, url, icon_name in buttons reversed %}<a class="btn {% if forloop.last %}btn-primary{% else %}btn-outline{% endif %}" href="{{ url }}">{% icon icon_name 18 %}{{ label }}</a>{% endfor %}
+  </div>
+  {% endif %}
+</div>
+{% if sections %}
+<nav class="tabs" aria-label="Inventory">
+  {% for label, url, current in sections %}<a href="{{ url }}"{% if current %} aria-current="page"{% endif %}>{{ label }}</a>{% endfor %}
+</nav>
+{% endif %}
+{% if tabs %}
+<nav class="{% if sections %}chips{% else %}tabs{% endif %}" aria-label="Show">
+  {% for label, url, count, current in tabs %}<a href="{{ url }}"{% if current %} aria-current="page"{% endif %}>{{ label }} <span>{{ count|intcomma }}</span></a>{% endfor %}
+</nav>
+{% endif %}
+<form class="filters" role="search">
+  {% for field in filters.hidden_fields %}{{ field }}{% endfor %}
+  {% for field in filters.visible_fields %}
+  <div{% if field.name == "q" %} class="filter-search"{% endif %}>
+    <label for="{{ field.id_for_label }}">{{ field.label }}{% if field.name == "q" and search_help %} <span>{{ search_help }}</span>{% endif %}</label>
+    {{ field }}
+  </div>
+  {% endfor %}
+  <div class="filter-buttons">
+    <button class="btn btn-outline" type="submit">Apply</button>
+    {% if filtered %}<a class="btn btn-quiet" href="{{ request.path }}">Clear</a>{% endif %}
+    {% if export and table.rows %}<a class="btn btn-outline" href="{% querystring format='xlsx' page=None %}" download>{% icon "download" 18 %}Excel</a>{% endif %}
+  </div>
+</form>
+{% if table.rows %}
+<div class="panel panel-flush">
+  {% include "partials/table.html" %}
+</div>
+{% if is_paginated %}
+<nav class="pager" aria-label="Pages">
+  {% if page_obj.has_previous %}<a class="btn btn-outline btn-sm" href="{% querystring page=page_obj.previous_page_number %}">Previous</a>{% endif %}
+  <span>Page {{ page_obj.number }} of {{ paginator.num_pages }}</span>
+  {% if page_obj.has_next %}<a class="btn btn-outline btn-sm" href="{% querystring page=page_obj.next_page_number %}">Next</a>{% endif %}
+</nav>
+{% endif %}
+{% else %}
+<div class="panel empty">
+  <p>{% if filtered %}Nothing matches these filters.{% else %}{{ empty }}{% endif %}</p>
+</div>
+{% endif %}
+{% endblock %}

@@ -1,0 +1,30 @@
+{% extends "base_app.html" %}
+{% load static ui %}
+{% block title %}Dashboard | StockFlow{% endblock %}
+{% block css %}{{ block.super }}<link rel="stylesheet" href="{% static 'css/dashboard.css' %}">{% endblock %}
+{% block js %}{{ block.super }}<script src="{% static 'js/dashboard.js' %}" defer></script>{% endblock %}
+{% block search %}{# The dashboard has its own, next to the welcome. #}{% endblock %}
+{% block content %}
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <g id="box-in"><path d="M0 0 60 35 0 70-60 35z" fill="#8BB8FF"/><path d="M-60 35 0 70V140L-60 105z" fill="#3F7DF2"/><path d="M60 35 0 70V140L60 105z" fill="#2158CC"/><path d="M-24 14 36 49V73L24 80V56L-36 21z" fill="#DCE9FF" opacity=".6"/></g>
+    <g id="box-low"><path d="M0 0 60 35 0 70-60 35z" fill="#FFCB66"/><path d="M-60 35 0 70V140L-60 105z" fill="#F59E0B"/><path d="M60 35 0 70V140L60 105z" fill="#CF7C06"/><path d="M-24 14 36 49V73L24 80V56L-36 21z" fill="#FFF1D2" opacity=".6"/></g>
+    <path id="box-out" d="M0 2 58 36V104L0 138-58 104V36zM-58 36 0 70 58 36M0 70V138" fill="none" stroke="currentColor" stroke-width="4" stroke-dasharray="9 8" stroke-linejoin="round"/>
+  </defs>
+</svg>
+<div class="sfd">
+  <div class="sfd-head">
+    <div><h1 class="sfd-h1">Welcome, {{ user.get_short_name }}</h1><p class="sfd-date">{% now "l, M j, Y" %}</p></div>
+    {% if perms.accounts.view_products %}
+    <form class="sfd-search" role="search" action="{% url 'products' %}"><svg class="sfd-i" viewBox="0 0 24 24" aria-hidden="true"><path d="M10.5 17a6.5 6.5 0 1 0 0-13 6.5 6.5 0 0 0 0 13zM15.5 15.5 20.5 20.5"/></svg><input class="sfd-search__input" type="search" name="q" placeholder="Search products..." aria-label="Search products by name, SKU, barcode or category"></form>
+    {% endif %}
+  </div>
+
+  <nav class="sfd-quick" aria-label="Quick actions">
+    {% for label, url, path in actions %}<a class="sfd-tile{% if forloop.first %} sfd-tile--main{% endif %}" href="{{ url }}"><svg class="sfd-i" viewBox="0 0 24 24" aria-hidden="true"><path d="{{ path }}"/></svg><span>{{ label }}</span></a>
+    {% endfor %}
+  </nav>
+
+  {% if steps %}{% include "dashboard/new_store.html" %}{% else %}{% include "dashboard/store.html" %}{% endif %}
+</div>
+{% endblock %}

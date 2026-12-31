@@ -1,0 +1,189 @@
+/* Account recovery and the other small account pages */
+
+.auth { display: grid; grid-template-columns: 1fr 1fr; min-height: 100vh; min-height: 100dvh; }
+
+.auth-brand {
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  height: 100dvh;
+  padding: 36px 48px;
+  overflow: hidden;
+  isolation: isolate;
+  background: var(--blue);
+}
+.auth-brand > a { display: inline-block; }
+.auth-brand :is(h1, .auth-title) {
+  max-width: 9.5em;
+  font-family: var(--head);
+  margin: clamp(32px, 8vh, 72px) 0 0;
+  color: #fff;
+  font-size: clamp(36px, 4vw, 58px);
+  font-weight: 800;
+  line-height: 1.06;
+  letter-spacing: -0.035em;
+  text-wrap: balance;
+}
+.auth-brand h1 + p { max-width: 25em; margin: 20px 0 0; color: #fff; font-size: 18px; line-height: 1.55; overflow-wrap: anywhere; }
+.auth-brand :focus-visible { outline-color: #fff; }
+/* The photos run off the corner of the blue. */
+.auth-brand .photos { position: absolute; right: -8%; bottom: -14%; z-index: -1; width: min(84%, 62vh); margin: 0; }
+
+.auth-side { display: grid; place-items: center; padding: 48px; }
+.auth-panel { width: 100%; max-width: 440px; }
+.auth-panel h1 { margin: 0 0 10px; font-size: 30px; }
+.auth-intro { margin-bottom: 28px; line-height: 1.55; overflow-wrap: anywhere; }
+.auth .btn-block { --bs-btn-padding-y: 12px; }
+
+.auth-switch { margin: 22px 0 0; font-size: 15px; text-align: center; }
+.auth-switch a { font-weight: 500; text-decoration: none; }
+.auth-switch a:hover { text-decoration: underline; }
+.auth-switch + .auth-switch { margin-top: 10px; }
+
+.auth-status {
+  display: grid;
+  place-items: center;
+  width: 48px;
+  height: 48px;
+  margin-bottom: 22px;
+  border-radius: var(--radius-lg);
+  background: var(--blue-tint);
+  color: var(--blue);
+}
+.auth-status.is-green { background: var(--green-tint); color: var(--green); }
+.auth-status.is-amber { background: var(--amber-tint); color: var(--amber); }
+.auth-status.is-red { background: var(--red-tint); color: var(--red); }
+
+/* Short laptop screens: keep the photos clear of the text. */
+@media (max-height: 700px) {
+  .auth-brand .photos { width: 46vh; }
+}
+
+@media (max-width: 991px) {
+  .auth { display: block; }
+  .auth-brand { position: relative; height: auto; min-height: 250px; padding: 20px 20px 32px; }
+  .auth-brand :is(h1, .auth-title) { max-width: 60%; margin-top: 28px; font-size: clamp(22px, 7vw, 44px); }
+  .auth-brand h1 + p { max-width: 58%; margin-top: 12px; font-size: 15px; }
+  .auth-brand .photos { right: -40px; bottom: -52px; width: min(46%, 280px); }
+  .auth-brand .photos img { border-width: 6px; }
+  .auth-side { padding: 32px 20px 48px; }
+}
+
+/* Sign in and registration: a warehouse door that rolls open */
+
+.sfl {
+  min-height: 100vh; display: flex; overflow-x: hidden; overflow-x: clip;
+  color: #1E293B; font-family: Inter, system-ui, sans-serif; line-height: normal;
+}
+.sfl, .sfl * { box-sizing: border-box; }
+.sfl__wall { flex: 1; min-width: 0; display: flex; flex-direction: column; background: repeating-linear-gradient(90deg, #0F2747 0 34px, #14305A 34px 36px); }
+.sfl__scene { flex: 1; display: flex; align-items: flex-end; justify-content: center; padding: 32px 16px 0; }
+
+.sfl-door { flex: none; width: 100%; max-width: 500px; }
+.sfl-door__sign { display: flex; align-items: center; justify-content: center; height: 68px; margin: 0 -10px; border-radius: 12px 12px 0 0; background: #1B3B68; }
+.sfl-door__sign a { display: flex; align-items: center; gap: 12px; font-family: Montserrat, sans-serif; font-weight: 800; font-size: 25px; color: #FFFFFF; text-decoration: none; }
+.sfl-door__sign svg { width: 36px; height: 39px; }
+.sfl-door__sign b { font-weight: inherit; color: #8BB8FF; }
+.sfl-door__opening { position: relative; padding: 0 16px; background: repeating-linear-gradient(-45deg, #F59E0B 0 12px, #0A1B33 12px 24px); }
+.sfl-door__shutter {
+  position: absolute; z-index: 2; top: 0; left: 16px; right: 16px; height: 48px; border-bottom: 8px solid #0F2747;
+  background: repeating-linear-gradient(#DCE7F7 0 13px, #A9BFE0 13px 16px);
+  animation: sfl-open 1s .25s cubic-bezier(.6, 0, .2, 1) backwards;
+}
+.sfl-door.is-open .sfl-door__shutter { animation: none; }
+@keyframes sfl-open { from { height: 100%; } }
+.sfl-door__inside { padding: 82px clamp(20px, 6vw, 44px) 34px; background: #FFFFFF; }
+
+.sfl h1 { margin: 0 0 8px; font-family: Montserrat, sans-serif; font-weight: 800; font-size: 34px; line-height: 1.15; letter-spacing: -0.02em; color: #0F2747; }
+.sfl__lead { text-wrap: balance; margin: 0 0 26px; font-size: 17px; line-height: 1.5; color: #475569; }
+.sfl-label { display: block; margin: 0 0 7px; font-size: 16px; font-weight: 600; color: #0F2747; }
+.sfl-input {
+  display: block; width: 100%; height: 52px; padding: 0 16px; border: 1px solid #7F91AD; border-radius: 10px;
+  background: #F5F8FC; color: #0F2747; font: inherit; font-size: 17px;
+}
+.sfl-input:focus { outline: 3px solid #2563EB; outline-offset: 1px; background: #FFFFFF; }
+.sfl-field { margin-bottom: 18px; }
+.sfl-password { position: relative; }
+.sfl-password .sfl-input { padding-right: 76px; }
+.sfl-password button { position: absolute; top: 4px; right: 4px; height: 44px; padding: 0 14px; border: 0; border-radius: 8px; background: transparent; color: #1D4ED8; font: inherit; font-size: 15px; font-weight: 600; cursor: pointer; }
+.sfl-row { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 6px 16px; margin: -4px 0 20px; font-size: 16px; }
+.sfl-remember { display: flex; align-items: center; gap: 10px; min-height: 32px; cursor: pointer; }
+.sfl-remember input { width: 20px; height: 20px; margin: 0; accent-color: #1D4ED8; }
+.sfl-link { color: #1D4ED8; font-weight: 600; text-decoration: none; }
+.sfl-link:hover { color: #0F2747; text-decoration: underline; }
+.sfl-submit { display: block; width: 100%; height: 54px; border: 0; border-radius: 10px; background: #F59E0B; color: #0F2747; font: inherit; font-size: 18px; font-weight: 600; cursor: pointer; }
+.sfl-submit:hover { background: #FBBF24; }
+.sfl a:focus-visible, .sfl button:focus-visible { outline: 3px solid #60A5FA; outline-offset: 2px; }
+.sfl-google {
+  display: flex; align-items: center; justify-content: center; gap: 12px; width: 100%; height: 50px; border: 1px solid #7F91AD; border-radius: 10px;
+  background: #FFFFFF; color: #0F2747; font: inherit; font-size: 17px; font-weight: 600; text-decoration: none; cursor: pointer;
+}
+.sfl-google:hover { background: #EDF3FC; }
+.sfl-google:disabled { opacity: .6; cursor: default; }
+.sfl-google svg, .sfl-google img { width: 20px; height: 20px; }
+.sfl-or { display: flex; align-items: center; gap: 14px; margin: 16px 0; font-size: 15px; color: #475569; }
+.sfl-or::before, .sfl-or::after { content: ""; flex: 1; border-top: 2px dashed #B9C9E0; }
+.sfl__help { margin: 20px 0 0; text-align: center; font-size: 16px; line-height: 1.5; text-wrap: balance; color: #475569; }
+.sfl__help a { white-space: nowrap; }
+
+/* side panel: one picture on a background of the same colour, whole in the window while the form scrolls */
+.sfl-panel { flex: 0 0 46%; min-width: 0; background: #E9F2FB; }
+.sfl-panel img { position: sticky; top: 0; display: block; width: 100%; height: 100vh; object-fit: contain; }
+
+/* sign-up page: wider door, two columns */
+.sfl--signup .sfl-door { max-width: 640px; }
+.sfl--signup .sfl-door__shutter { height: 40px; }
+.sfl--signup .sfl-door__inside { padding: 66px clamp(20px, 3vw, 36px) 28px; }
+.sfl--signup .sfl__floor::before { max-width: 760px; clip-path: polygon(9% 0, 91% 0, 100% 100%, 0 100%); }
+.sfl-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px 18px; }
+.sfl-grid .sfl-field { margin: 0; }
+.sfl-field--wide { grid-column: 1 / -1; }
+.sfl-hint { margin: 9px 0 0; font-size: 15px; line-height: 1.45; color: #475569; text-wrap: balance; }
+.sfl-terms { display: flex; align-items: center; gap: 10px; min-height: 32px; margin: 14px 0 16px; font-size: 16px; }
+.sfl-terms input { flex: none; width: 20px; height: 20px; margin: 0; accent-color: #1D4ED8; }
+.sfl__small { margin: 6px 0 0; text-align: center; font-size: 15px; line-height: 1.5; text-wrap: balance; color: #475569; }
+.sfl--signup h1 { margin-bottom: 20px; }
+
+/* messages from the server */
+.sfl-alert { margin: 0 0 20px; padding: 12px 14px; border-radius: 10px; background: #FDECEA; color: #9B1C13; font-size: 16px; line-height: 1.45; }
+.sfl-alert--ok { background: #E3F5EA; color: #14532D; }
+.sfl-error { display: block; margin-top: 7px; font-size: 15px; color: #B42318; }
+.sfl-terms + .sfl-error { margin: -8px 0 16px; }
+.sfl-input[aria-invalid="true"] { border: 2px solid #B42318; }
+
+.sfl__floor { flex: none; display: flex; justify-content: center; height: 104px; background: #0A1B33; }
+.sfl__floor::before { content: ""; width: 100%; max-width: 660px; background: #1B3B68; clip-path: polygon(13.5% 0, 86.5% 0, 100% 100%, 0 100%); }
+
+@media (max-width: 1140px) { .sfl-panel { display: none; } }
+@media (max-width: 600px) {
+  .sfl__scene { padding: 20px 14px 0; }
+  .sfl-door__sign { margin: 0; }
+  .sfl-door__opening { padding: 0 10px; }
+  .sfl-door__shutter { left: 10px; right: 10px; }
+  .sfl h1 { font-size: 30px; }
+  .sfl__floor { height: 72px; }
+  .sfl-grid { grid-template-columns: minmax(0, 1fr); }
+}
+@media (min-width: 601px) and (max-height: 760px) {
+  .sfl__scene { padding-top: 16px; }
+  .sfl-door__sign { height: 54px; }
+  .sfl-door__shutter { height: 32px; }
+  .sfl-door__inside { padding-top: 54px; padding-bottom: 24px; }
+  .sfl h1 { font-size: 30px; }
+  .sfl__lead { margin-bottom: 14px; }
+  .sfl-field { margin-bottom: 14px; }
+  .sfl-input { height: 48px; }
+  .sfl-password button { top: 2px; }
+  .sfl-row { margin: -2px 0 14px; }
+  .sfl__help { margin-top: 12px; }
+  .sfl-google { height: 46px; }
+  .sfl-or { margin: 10px 0; }
+  .sfl-submit { height: 50px; }
+  .sfl--signup .sfl-door__shutter { height: 32px; }
+  .sfl--signup .sfl-door__inside { padding-top: 50px; padding-bottom: 20px; }
+  .sfl-grid { gap: 12px 18px; }
+  .sfl-terms { margin: 8px 0 10px; }
+  .sfl__floor { height: 72px; }
+  .sfl__scene { padding-top: 12px; }
+}
+@media (prefers-reduced-motion: reduce) { .sfl-door__shutter { animation: none; } }

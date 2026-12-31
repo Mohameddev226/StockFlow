@@ -1,0 +1,33 @@
+{% load static %}
+<div class="sfn-topbar">
+  {% include "partials/app_logo.html" %}
+  <button class="sfn-menu" type="button" aria-label="Open the menu" aria-controls="sfn" aria-expanded="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+</div>
+<aside class="sfn" id="sfn">
+  <div class="sfn-head">
+    {% include "partials/app_logo.html" %}
+    <button class="sfn-toggle" type="button" aria-label="Make the menu small"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v14H4zM9.5 5v14"/><path d="M16 9.5 13 12l3 2.5"/></svg></button>
+  </div>
+  {% regroup navigation by group as groups %}
+  <nav class="sfn-nav" aria-label="Main menu">
+    <div class="sfn-shelf" aria-hidden="true"><svg viewBox="0 0 74 64"><path d="M0 14H60V64H0z" fill="#3F7DF2"/><path d="M0 14 14 0H74L60 14z" fill="#8BB8FF"/><path d="M60 14 74 0V50L60 64z" fill="#2158CC"/><path d="M25 14 39 0H49L35 14V30H25z" fill="#DCE9FF" opacity=".6"/><path d="M8 44H24V56H8z" fill="#E6EFFF"/></svg></div>
+    {% for group, items in groups %}
+    {% if group %}<details class="sfn-group" data-group="{{ group.key }}"{% if group.open %} open{% endif %}>
+      <summary>{{ group.label }}</summary>{% endif %}
+      {% for item in items %}<a class="sfn-link" href="{{ item.url }}" title="{{ item.label }}"{% if item.current %} aria-current="page"{% endif %}><svg viewBox="0 0 24 24" aria-hidden="true"><path d="{{ item.icon }}"/></svg><span>{{ item.label }}</span></a>
+      {% endfor %}
+    {% if group %}</details>{% endif %}
+    {% endfor %}
+  </nav>
+  <div class="sfn-user">
+    <span class="sfn-user__badge" aria-hidden="true">{{ user.initials }}</span>
+    <div class="sfn-user__name"><strong title="{{ user.full_name }}">{{ user.full_name }}</strong><small>{{ user.get_role_display }}</small></div>
+    <form method="post" action="{% url 'account_logout' %}">
+      {% csrf_token %}
+      <button class="sfn-out" type="submit" aria-label="Sign out" title="Sign out"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4H4v16h5M14 8l4 4-4 4M18 12H9"/></svg></button>
+    </form>
+  </div>
+</aside>
+<div class="sfn-shade"></div>
+{# Not deferred: the menu must have its size before the page is drawn. #}
+<script src="{% static 'js/sidebar.js' %}"></script>

@@ -1,0 +1,26 @@
+{% extends "base.html" %}
+{% load static %}
+{% block css %}
+<link rel="stylesheet" href="{% static 'css/public.css' %}">
+<link rel="stylesheet" href="{% static 'css/authentication.css' %}">
+{% endblock %}
+{% block js %}
+<script src="{% static 'js/authentication.js' %}" defer></script>
+<script src="{% static 'js/forms.js' %}" defer></script>
+{% endblock %}
+{% block body_class %}public{% endblock %}
+{% block body %}
+<main class="auth" id="main">
+  <div class="auth-brand">
+    <a href="{% url 'home' %}">{% include "partials/logo.html" with variant="on-blue" tagline=True %}</a>
+    {% block heading %}<p class="auth-title">Take Control of Your Inventory.</p>{% endblock %}
+    <div class="photos">
+      <img src="{% static 'images/warehouse.webp' %}" width="1000" height="1000" alt="">
+      <img src="{% static 'images/barcode.webp' %}" width="360" height="360" alt="">
+    </div>
+  </div>
+  <div class="auth-side">
+    <div class="auth-panel">{% block content %}{% endblock %}</div>
+  </div>
+</main>
+{% endblock %}

@@ -1,0 +1,1 @@
+{% load humanize %}{% if card.change is not None %}{% if card.change > 0 %}<b class="sfd-up">↑ {{ card.change|intcomma }}%</b>{% elif card.change < 0 %}<b class="sfd-down">↓ {{ card.fall|intcomma }}%</b>{% else %}<b>No change</b>{% endif %} {% endif %}{{ card.note }}

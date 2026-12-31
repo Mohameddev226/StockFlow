@@ -1,0 +1,26 @@
+/* The sales chart on the reports, drawn by chart.js */
+
+.chart-key { display: flex; flex-wrap: wrap; gap: 4px 20px; margin: 0 0 12px; color: var(--ink); font-size: 14px; }
+.panel h2 + .chart-key { margin-top: 10px; }
+.key { display: flex; align-items: center; gap: 8px; }
+.key::before { flex: none; width: 14px; height: 0; border-top: 2px solid var(--blue); content: ""; }
+.key-profit::before { border-color: var(--profit); }
+
+.chart { position: relative; height: 284px; }
+.chart svg { display: block; width: 100%; height: 100%; border-radius: 4px; touch-action: pan-y; }
+.chart text { fill: var(--muted); font-size: 12px; font-variant-numeric: tabular-nums; }
+.chart .grid { stroke: var(--line); }
+.chart .zero { stroke: #93a1b8; }
+.chart .line { fill: none; stroke: var(--blue); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.chart .area { fill: var(--blue); opacity: 0.1; }
+.chart .dot { fill: var(--blue); stroke: #fff; stroke-width: 2; }
+.chart .line.is-profit { stroke: var(--profit); }
+.chart .dot.is-profit { fill: var(--profit); }
+.chart .crosshair { stroke: #93a1b8; }
+.chart-tip { position: absolute; top: 0; left: 0; padding: 8px 12px; border: 1px solid var(--line); border-radius: var(--radius); background: #fff; box-shadow: 0 4px 14px rgb(6 21 50 / 0.1); font-size: 13px; line-height: 1.4; white-space: nowrap; pointer-events: none; }
+.chart-tip p { margin: 0; }
+.chart-tip strong { color: var(--ink); font-size: 15px; font-weight: 600; }
+
+@container page (max-width: 660px) {
+  .chart { height: 220px; }
+}

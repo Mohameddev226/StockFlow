@@ -1,0 +1,31 @@
+{% load ui %}
+<tr data-line>
+  <td data-label="Product">
+    <div class="line-cell">
+      {{ line.product }}
+      <p class="line-stock" data-stock></p>
+      {% if line.product.errors %}<p class="field-error">{{ line.product.errors|join:" " }}</p>{% endif %}
+    </div>
+  </td>
+  <td data-label="Quantity" class="num">
+    <div class="line-cell">
+      {{ line.quantity }}
+      {% if line.quantity.errors %}<p class="field-error">{{ line.quantity.errors|join:" " }}</p>{% endif %}
+    </div>
+  </td>
+  {% if amount_name %}
+  {% with amount=line|field_named:amount_name %}
+  <td data-label="{{ amount.label }}" class="num">
+    <div class="line-cell">
+      {{ amount }}
+      {% if amount.errors %}<p class="field-error">{{ amount.errors|join:" " }}</p>{% endif %}
+    </div>
+  </td>
+  {% endwith %}
+  <td data-label="Total" class="num"><output data-line-total></output></td>
+  {% endif %}
+  <td class="row-actions">
+    {{ line.DELETE }}
+    <button class="btn btn-danger-quiet btn-sm" type="button" data-remove hidden>{% icon "trash-2" 16 %}<span>Remove</span></button>
+  </td>
+</tr>

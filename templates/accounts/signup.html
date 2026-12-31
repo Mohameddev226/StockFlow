@@ -1,0 +1,28 @@
+{% extends "base_door.html" %}
+{% block title %}Create Your Account | StockFlow{% endblock %}
+{% block page_class %} sfl--signup{% endblock %}
+{% block content %}
+<h1>Create your account</h1>
+
+{% include "partials/door_notices.html" %}
+{% include "partials/google_button.html" %}
+<form method="post" action="{% url 'account_signup' %}" data-submit-once>
+  {% csrf_token %}
+  <div class="sfl-grid">
+    {% include "partials/door_field.html" with field=form.full_name label="Full name" %}
+    {% include "partials/door_field.html" with field=form.phone label="Phone number" %}
+    {% include "partials/door_field.html" with field=form.email label="Email address" wide=True %}
+    {% include "partials/door_field.html" with field=form.password1 label="Password" password="password" minlength=10 %}
+    {% include "partials/door_field.html" with field=form.password2 label="Confirm password" password="confirm password" %}
+  </div>
+  <p class="sfl-hint" id="{{ form.password1.auto_id }}_helptext">{{ form.password1.help_text }}</p>
+  <div class="sfl-terms">
+    <input id="{{ form.terms.id_for_label }}" name="{{ form.terms.html_name }}" type="checkbox"{% if form.terms.value %} checked{% endif %}{% if form.terms.errors %} aria-invalid="true" aria-describedby="{{ form.terms.auto_id }}_error"{% endif %} required>
+    <span><label for="{{ form.terms.id_for_label }}">I accept the</label> <a class="sfl-link" href="{% url 'terms' %}" target="_blank">Terms and Conditions</a></span>
+  </div>
+  {% if form.terms.errors %}<span class="sfl-error" id="{{ form.terms.auto_id }}_error">{{ form.terms.errors|join:" " }}</span>{% endif %}
+  <button class="sfl-submit" type="submit">Create Account</button>
+</form>
+<p class="sfl__help">Already have an account? <a class="sfl-link" href="{% url 'account_login' %}">Sign in</a></p>
+{% if google_enabled %}<p class="sfl__small">By continuing with Google you accept the <a class="sfl-link" href="{% url 'terms' %}">Terms and Conditions</a>.</p>{% endif %}
+{% endblock %}

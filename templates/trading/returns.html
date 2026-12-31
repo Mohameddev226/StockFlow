@@ -1,0 +1,8 @@
+{% if returns %}
+<section class="panel">
+  <h2>Returns</h2>
+  <ul class="notes">
+    {% for item in returns %}<li>{{ item.number }}, {{ item.created_at|date:"M j, Y" }}: {{ item.units }} unit{{ item.units|pluralize }}. {{ item.reason }} ({{ item.created_by }})</li>{% endfor %}
+  </ul>
+</section>
+{% endif %}

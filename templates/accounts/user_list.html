@@ -1,0 +1,76 @@
+{% extends "base_app.html" %}
+{% load ui %}
+{% block title %}User Management | StockFlow{% endblock %}
+{% block content %}
+<div class="page-head">
+  <div>
+    <h1>User management</h1>
+    <p>Add accounts, assign roles and control who can sign in.</p>
+  </div>
+  <div class="page-actions"><a class="btn btn-primary" href="{% url 'user_add' %}">{% icon "user-plus" 18 %}Add user</a></div>
+</div>
+<nav class="tabs" aria-label="Account status">
+  {% for tab, count in tabs %}
+  <a href="?status={{ tab.value }}"{% if tab == status %} aria-current="page"{% endif %}>{{ tab.label }} <span>{{ count }}</span></a>
+  {% endfor %}
+</nav>
+<form class="filters" role="search">
+  <input type="hidden" name="status" value="{{ status.value }}">
+  <div class="filter-search"><label for="user-search">Search <span>Name or email</span></label><input class="form-control" type="search" id="user-search" name="q" value="{{ user_query }}"></div>
+  <div class="filter-buttons"><button class="btn btn-outline" type="submit">Search</button></div>
+</form>
+{% if accounts %}
+<div class="panel panel-flush">
+  <table class="data-table">
+    <thead>
+      <tr><th scope="col">Name</th><th scope="col">Phone</th><th scope="col">Registered</th><th scope="col">Role</th><th scope="col"><span class="visually-hidden">Actions</span></th></tr>
+    </thead>
+    <tbody>
+      {% for account in accounts %}
+      <tr>
+        <td><strong>{{ account.full_name }}</strong><span class="sub">{{ account.email }}{% if account.uses_google %} · Google{% endif %}</span></td>
+        <td data-label="Phone">{{ account.phone|default:"Not provided" }}</td>
+        <td data-label="Registered">{{ account.date_joined|date:"M j, Y" }}</td>
+        {% if account == user or account.is_superuser and not user.is_superuser %}
+        <td data-label="Role">{{ account.get_role_display }}</td>
+        <td class="row-actions"><span class="sub">{% if account == user %}Your account{% else %}Superuser{% endif %}</span></td>
+        {% elif status == "suspended" %}
+        <td data-label="Role">{{ account.get_role_display }}</td>
+        <td class="row-actions">
+          <form method="post" action="{% url 'user_review' account.pk %}">
+            {% csrf_token %}<input type="hidden" name="return_status" value="{{ status.value }}">
+            <button class="btn btn-primary btn-sm" name="action" value="reactivate">Reactivate</button>
+          </form>
+        </td>
+        {% else %}
+        <td data-label="Role">
+          <select class="form-select form-select-sm" name="role" form="review-{{ account.pk }}" aria-label="Role for {{ account.full_name }}">
+            {% for value, label in roles %}<option value="{{ value }}"{% if value == account.role %} selected{% endif %}>{{ label }}</option>{% endfor %}
+          </select>
+        </td>
+        <td class="row-actions">
+          <form method="post" action="{% url 'user_review' account.pk %}" id="review-{{ account.pk }}">
+            {% csrf_token %}<input type="hidden" name="return_status" value="{{ status.value }}">
+            <button class="btn btn-outline btn-sm" name="action" value="change_role">Save role</button>
+            <button class="btn btn-danger-quiet btn-sm" name="action" value="suspend">Suspend</button>
+          </form>
+        </td>
+        {% endif %}
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</div>
+{% if is_paginated %}
+<nav class="pager" aria-label="Pages">
+  {% if page_obj.has_previous %}<a class="btn btn-outline btn-sm" href="{% querystring page=page_obj.previous_page_number %}">Previous</a>{% endif %}
+  <span>Page {{ page_obj.number }} of {{ paginator.num_pages }}</span>
+  {% if page_obj.has_next %}<a class="btn btn-outline btn-sm" href="{% querystring page=page_obj.next_page_number %}">Next</a>{% endif %}
+</nav>
+{% endif %}
+{% else %}
+<div class="panel empty">
+  <p>{% if user_query %}No {{ status.label|lower }} account matches your search.{% else %}There are no {{ status.label|lower }} accounts.{% endif %}</p>
+</div>
+{% endif %}
+{% endblock %}

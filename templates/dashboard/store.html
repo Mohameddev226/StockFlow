@@ -1,0 +1,74 @@
+{# Shown once the store has made a sale. #}
+{% load humanize ui %}
+<div class="sfd-two">
+  {% include "dashboard/sales.html" %}
+  <div class="sfd-side" id="figures" data-refresh>
+    <section class="sfd-card sfd-card--today"><h2 class="sfd-label"><a class="sfd-plain" href="{{ cards.today.url }}">{% if all_sales %}Today's sales{% else %}Your sales today{% endif %}</a></h2><b class="sfd-num" style="--n: {{ cards.today.value|length }}">{{ cards.today.value }}</b><p class="sfd-note">{% include "dashboard/change.html" with card=cards.today %}</p></section>
+    {% if cards.purchases %}<section class="sfd-card"><h2 class="sfd-label"><a class="sfd-plain" href="{{ cards.purchases.url }}">Purchases</a></h2><b class="sfd-num" style="--n: {{ cards.purchases.value|length }}">{{ cards.purchases.value }}</b><p class="sfd-note">{{ cards.purchases.note }}</p></section>{% endif %}
+    <section class="sfd-card sfd-pair" aria-label="People">{% if cards.customers %}{% include "dashboard/fact.html" with card=cards.customers %}{% endif %}{% if cards.suppliers %}{% include "dashboard/fact.html" with card=cards.suppliers %}{% endif %}</section>
+  </div>
+</div>
+<div class="{% if cards.stock %}sfd-two{% else %}sfd-half{% endif %}">
+  {% if cards.stock %}
+  <section class="sfd-card">
+    <div class="sfd-top"><h2 class="sfd-h2">Your Stock</h2>{% if perms.accounts.manage_warehouses %}<a class="sfd-link" href="{% url 'warehouse_list' %}">Manage warehouses</a>{% endif %}</div>
+    <div class="sfd-stock">
+      <div><b class="sfd-num sfd-num--l" style="--n: {{ cards.stock.value|length }}"><a class="sfd-plain" href="{{ cards.stock.url }}">{{ cards.stock.value }}</a></b><p class="sfd-note">{{ cards.stock.note }}</p></div>
+      <div>
+        {% if boxes %}<svg class="sfd-boxes" viewBox="0 -2 {{ boxes.width }} {{ boxes.height }}" style="max-width: 376px" aria-hidden="true">{% for box in boxes.products %}<use href="#box-{{ box.product.stock_status }}" x="{{ box.x }}" y="{{ box.y }}"><title>{{ box.product.name }}: {{ box.product.stock|intcomma }} left</title></use>{% endfor %}</svg>{% endif %}
+        <p class="sfd-note">{% if counts.total %}{{ counts.total|intcomma }} product{{ counts.total|pluralize }}: {{ counts.in|intcomma }} well stocked, {{ counts.low|intcomma }} low, {{ counts.out|intcomma }} out of stock{% else %}No products yet.{% endif %}</p>
+      </div>
+    </div>
+    {% if warehouses %}
+    <div class="sfd-scroll"><table class="sfd-table">
+      <thead><tr><th class="sfd-th" scope="col">Warehouse</th><th class="sfd-th sfd-r" scope="col">Products</th><th class="sfd-th sfd-r" scope="col">Units</th><th class="sfd-th sfd-r" scope="col">Value</th></tr></thead>
+      <tbody>
+        {% for warehouse in warehouses %}<tr><td class="sfd-td"><a class="sfd-link" href="{% url 'stock_list' %}?warehouse={{ warehouse.pk }}">{{ warehouse.name }}</a></td><td class="sfd-td sfd-r">{{ warehouse.count|intcomma }}</td><td class="sfd-td sfd-r">{{ warehouse.units|intcomma }}</td><td class="sfd-td sfd-r"><b>{{ warehouse.value|money }}</b></td></tr>
+        {% endfor %}
+      </tbody>
+    </table></div>
+    {% else %}<p class="sfd-note">No warehouses yet.</p>{% endif %}
+  </section>
+  {% endif %}
+  {% include "dashboard/low_stock.html" %}
+  {% if not cards.stock %}{% include "dashboard/top_products.html" %}{% endif %}
+</div>
+{% if cards.stock %}
+<div class="sfd-half">
+  {% include "dashboard/top_products.html" %}
+  <section class="sfd-card">
+    <div class="sfd-top"><h2 class="sfd-h2">Recent Stock Movements</h2><a class="sfd-link" href="{% url 'stock_movements' %}" aria-label="View all stock movements">View all</a></div>
+    {% if recent_movements %}
+    <ul class="sfd-list">
+      {% for row in recent_movements %}
+      <li class="sfd-row"><span class="sfd-badge sfd-badge--{{ row.badge }}"><svg class="sfd-i" viewBox="0 0 24 24" aria-hidden="true"><path d="{{ row.icon }}"/></svg></span><span class="sfd-grow"><a class="sfd-strong" href="{{ row.url }}">{{ row.text }}</a><span class="sfd-note">{{ row.place }}, {{ row.date|when:"sentence" }}</span></span></li>
+      {% endfor %}
+    </ul>
+    {% else %}<p class="sfd-note">No stock movements yet.</p>{% endif %}
+  </section>
+</div>
+{% endif %}
+<div class="sfd-half">
+  <section class="sfd-card">
+    <div class="sfd-top"><h2 class="sfd-h2">{% if all_sales %}Recent Sales{% else %}Your Recent Sales{% endif %}</h2>{% if perms.accounts.record_sales %}<a class="sfd-link" href="{% url 'sale_list' %}" aria-label="View all sales">View all</a>{% endif %}</div>
+    {% if recent_sales %}
+    <ul class="sfd-list">
+      {% for sale in recent_sales %}
+      <li class="sfd-row"><span class="sfd-grow">{% if perms.accounts.record_sales %}<a class="sfd-strong" href="{{ sale.get_absolute_url }}" title="{{ sale.number }}">{{ sale.customer_name }}</a>{% else %}<span class="sfd-strong" title="{{ sale.number }}">{{ sale.customer_name }}</span>{% endif %}<span class="sfd-note">{{ sale.created_at|when }}</span></span><span class="sfd-chip sfd-chip--{% if sale.paid_at %}ok{% else %}low{% endif %}">{{ sale.payment_status }}</span><b class="sfd-amount">{{ sale.revenue|money }}</b></li>
+      {% endfor %}
+    </ul>
+    {% else %}<p class="sfd-note">No sales yet.</p>{% endif %}
+  </section>
+  {% if recent_purchases is not None %}
+  <section class="sfd-card">
+    <div class="sfd-top"><h2 class="sfd-h2">Recent Purchases</h2><a class="sfd-link" href="{% url 'purchase_list' %}" aria-label="View all purchases">View all</a></div>
+    {% if recent_purchases %}
+    <ul class="sfd-list">
+      {% for purchase in recent_purchases %}
+      <li class="sfd-row"><span class="sfd-grow"><a class="sfd-strong" href="{{ purchase.get_absolute_url }}" title="{{ purchase.number }}">{{ purchase.supplier_name }}</a><span class="sfd-note">{{ purchase.created_at|when:"day" }}</span></span><span class="sfd-chip sfd-chip--{% if purchase.status == "received" %}ok{% elif purchase.is_awaiting %}wait{% else %}off{% endif %}">{% if purchase.status == "ordered" %}Waiting{% else %}{{ purchase.get_status_display }}{% endif %}</span><b class="sfd-amount">{{ purchase.ordered|money }}</b></li>
+      {% endfor %}
+    </ul>
+    {% else %}<p class="sfd-note">No purchases yet.</p>{% endif %}
+  </section>
+  {% endif %}
+</div>
