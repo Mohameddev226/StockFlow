@@ -7,12 +7,15 @@ const pause = (time) => new Promise((resolve) => setTimeout(resolve, time));
 
 const askServer = async () => {
   const start = Date.now();
+  let address = "/live/";
   while (Date.now() - start < PATIENCE) {
     try {
-      const response = await fetch("/live/", { cache: "no-store" });
+      const response = await fetch(address, { cache: "no-store" });
+      // Netlify can have a new version before the server does.
+      if (response.status === 404) address = "/terms/";
       const page = new DOMParser().parseFromString(await response.text(), "text/html");
       // A server that is still starting answers with a page of its own.
-      if (page.querySelector("#contact [name=csrfmiddlewaretoken]")) return page;
+      if (page.querySelector(".site-actions")) return page;
     } catch { /* No answer yet. */ }
     await pause(2000);
   }
@@ -25,7 +28,8 @@ const refresh = (page) => {
   document.querySelector(".site-actions").replaceWith(page.querySelector(".site-actions"));
   const dashboard = page.querySelector("#site-nav .phone-only");
   if (dashboard) document.getElementById("site-nav").append(dashboard);
-  form.elements.csrfmiddlewaretoken.value = page.querySelector("#contact [name=csrfmiddlewaretoken]").value;
+  const key = page.querySelector("#contact [name=csrfmiddlewaretoken]");
+  if (key) form.elements.csrfmiddlewaretoken.value = key.value;
   form.querySelector(".sfc-fields").before(...page.querySelectorAll("#contact .notice"));
 };
 
