@@ -1,11 +1,13 @@
-# Netlify serves the design files itself and passes every other address on to
-# the Django server on Render. See README.md.
+# Netlify serves the front page and the design files itself and passes every
+# other address on to the Django server on Render. See README.md.
 [build]
   command = "python netlify_build.py"
   publish = "netlify-site"
 
 [build.environment]
   PYTHON_VERSION = "3.14.3"
+  # The same as in render.yaml.
+  REGISTRATION_OPEN = "false"
 
 # netlify_build.py puts the address from the RENDER_URL setting in place of
 # RENDER_URL_PLACEHOLDER.
@@ -14,6 +16,16 @@
   to = "RENDER_URL_PLACEHOLDER/:splat"
   status = 200
   signed = "PROXY_SECRET"
+
+# Django sends these with every page, and Netlify's copy of the front page needs
+# them too.
+[[headers]]
+  for = "/"
+  [headers.values]
+    X-Frame-Options = "DENY"
+    X-Content-Type-Options = "nosniff"
+    Referrer-Policy = "same-origin"
+    Cross-Origin-Opener-Policy = "same-origin"
 
 # The names of these files change whenever their contents do.
 [[headers]]

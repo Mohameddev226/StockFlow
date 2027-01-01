@@ -1,0 +1,15 @@
+{# Shown on Netlify's copy of the front page while the server starts. See static/js/wake.js. #}
+{% load static %}
+<dialog class="waking" id="waking" aria-labelledby="waking-title">
+  <svg viewBox="-64 -4 400 148" aria-hidden="true"><use href="#sf-blue"/><use href="#sf-orange" x="136"/><use href="#sf-blue" x="272"/></svg>
+  <div class="waking-wait">
+    <h2 id="waking-title">Opening StockFlow</h2>
+    <p>The server was asleep and is starting now. This can take up to a minute, and the page then opens by itself.</p>
+  </div>
+  <div class="waking-late">
+    <h2>StockFlow isn't answering</h2>
+    <p>Please try again in a few minutes.</p>
+    <button class="btn btn-primary" type="button">Try again</button>
+  </div>
+</dialog>
+<script src="{% static 'js/wake.js' %}" defer></script>

@@ -3,8 +3,9 @@ import time
 import jwt
 from django.test import TestCase, override_settings
 
-from apps.accounts.tests.utils import PASSWORD, make_admin
+from apps.accounts.tests.utils import PASSWORD, make_admin, make_user
 from apps.audit.models import AuditLog
+from netlify_build import front_page
 
 SECRET = "a-shared-secret-of-at-least-32-bytes"
 
@@ -82,3 +83,33 @@ class WithoutNetlifyTests(TestCase):
         response = self.client.get("/", headers={"x-nf-sign": "x"})
         self.assertEqual(response.status_code, 200)
         self.assertNotIn("Cache-Control", response)
+
+
+@override_settings(ALLOWED_HOSTS=["shop.netlify.app"])
+class FrontPageCopyTests(TestCase):
+    def test_copy_is_made_without_a_database(self):
+        with self.assertNumQueries(0):
+            page = front_page("shop.netlify.app")
+        self.assertIn('href="https://shop.netlify.app/"', page)
+        for part in ('id="waking"', 'class="site-actions"', "js/wake.js", "sfc-fields"):
+            self.assertIn(part, page)
+        # The boxes in the message are drawn with shapes of the front page.
+        for shape in ("sf-blue", "sf-orange"):
+            self.assertIn(f'id="{shape}"', page)
+
+    def test_live_page_has_what_the_copy_misses(self):
+        self.client.force_login(make_user())
+        self.client.post(
+            "/contact/",
+            {
+                "name": "Visitor",
+                "email": "visitor@example.com",
+                "subject": "Question",
+                "message": "Do you deliver on Friday?",
+            },
+            headers={"host": "shop.netlify.app"},
+        )
+        live = self.client.get("/live/", headers={"host": "shop.netlify.app"})
+        self.assertContains(live, "csrfmiddlewaretoken")
+        self.assertContains(live, "Your message has been sent")
+        self.assertContains(live, "btn-dashboard")

@@ -89,7 +89,7 @@ ALLOWED = {
 }
 POST_ONLY = {"purchase_close", "sale_pay", "user_review"}
 # Public pages, plus allauth's own and the dashboard address that only redirects.
-OPEN = {"home", "contact", "terms", "dashboard"}
+OPEN = {"home", "home_live", "contact", "terms", "dashboard"}
 
 MENU = {
     ADMIN: [
