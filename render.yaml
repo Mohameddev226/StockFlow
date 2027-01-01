@@ -28,7 +28,7 @@ services:
         value: "1"
       # "true" lets anyone with the address create a Staff account.
       - key: REGISTRATION_OPEN
-        value: "false"
+        value: "true"
       # Copy its value to the same setting on Netlify.
       - key: PROXY_SECRET
         generateValue: true

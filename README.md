@@ -210,8 +210,9 @@ Things to know about the free plans:
   administrator, who sets a new password at `/admin/` under Users. Contact
   messages are stored there too. A paid server, or a mail service that accepts
   port 2525, can use the `EMAIL_*` settings from `.env.example`.
-- `REGISTRATION_OPEN` is `false` in `render.yaml`, so only administrators can add
-  people.
+- `REGISTRATION_OPEN` is `true` in `render.yaml`, so anyone with the address can
+  create a Staff account. Set it to `false` there, in `netlify.toml` and under
+  Environment on Render to let only administrators add people.
 
 ## Images
 

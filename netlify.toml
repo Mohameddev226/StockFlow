@@ -7,7 +7,7 @@
 [build.environment]
   PYTHON_VERSION = "3.14.3"
   # The same as in render.yaml.
-  REGISTRATION_OPEN = "false"
+  REGISTRATION_OPEN = "true"
 
 # netlify_build.py puts the address from the RENDER_URL setting in place of
 # RENDER_URL_PLACEHOLDER.
