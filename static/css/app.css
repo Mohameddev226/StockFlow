@@ -9,13 +9,8 @@
 
 .sfn, .sfn *, .sfn-topbar, .sfn-topbar * { box-sizing: border-box; }
 .sfn {
-  position: sticky; top: 0; flex: none; display: flex; flex-direction: column; width: 272px; height: 100vh; padding-left: 14px;
+  position: sticky; top: 0; flex: none; display: flex; flex-direction: column; width: 258px; height: 100vh;
   background: #0F2747; color: #D5E1F3; transition: width .25s;
-}
-/* the shelf post on the left edge */
-.sfn::before {
-  content: ""; position: absolute; top: 0; bottom: 0; left: 0; width: 14px;
-  background: linear-gradient(90deg, #1B3B68 5px, transparent 5px 9px, #1B3B68 9px), repeating-linear-gradient(#1B3B68 0 8px, #8FB0DE 8px 14px, #1B3B68 14px 20px);
 }
 .sfn-head { flex: none; display: flex; align-items: center; justify-content: space-between; height: 80px; padding: 0 12px 0 16px; }
 .sfn-logo { display: flex; align-items: center; gap: 11px; font-family: Montserrat, sans-serif; font-weight: 800; font-size: 22px; color: #FFFFFF; text-decoration: none; }
@@ -65,7 +60,7 @@
 
 /* small menu: icons only */
 @media (min-width: 901px) {
-  .sfn.is-small { width: 82px; }
+  .sfn.is-small { width: 68px; }
   .is-small .sfn-logo, .is-small .sfn-user > div, .is-small .sfn-out, .is-small .sfn-link span, .is-small .sfn-shelf svg { display: none; }
   .is-small .sfn-head { justify-content: center; padding: 0 10px 0 0; }
   .is-small .sfn-toggle svg path:last-child { transform: translateX(-1px); }

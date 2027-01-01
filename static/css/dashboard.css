@@ -9,7 +9,7 @@
 .sfd-date { margin: 4px 0 0; font-size: 16px; color: #475569; }
 .sfd-search { flex: 0 1 400px; display: flex; align-items: center; gap: 10px; height: 50px; margin: 0; padding: 0 16px; border: 1px solid #7F91AD; border-radius: 10px; background: #FFFFFF; color: #475569; }
 .sfd-search__input { flex: 1; min-width: 0; height: 100%; padding: 0; border: 0; outline: 0; background: transparent; color: #0F2747; font: inherit; font-size: 17px; }
-.sfd-quick { position: relative; display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 8px; padding: 0 24px; border-bottom: 14px solid #F59E0B; }
+.sfd-quick { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 8px; border-bottom: 14px solid #F59E0B; }
 .sfd-tile { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px; height: 92px; padding: 0 6px; border: 1px solid #D5E0EF; border-bottom: 0; border-radius: 10px 10px 0 0; background: #FFFFFF; color: #0F2747; font-size: 15px; font-weight: 600; line-height: 1.2; text-align: center; text-decoration: none; }
 .sfd-tile--main { border-color: #FFC454; background: #FFC454; }
 .sfd-card { min-width: 0; margin: 0; padding: 24px 26px; border: 1px solid #DCE5F2; border-radius: 16px; background: #FFFFFF; }
@@ -91,8 +91,6 @@
 .sfd-ghostcol { flex: 1; max-width: 46px; margin: 0 auto; border: 2px dashed #B3C5DF; border-bottom: 0; border-radius: 6px 6px 0 0; background: #F5F8FC; }
 .sfd-emptytext { margin: 16px 0 0; text-wrap: balance; font-size: 16px; line-height: 1.5; color: #475569; }
 .sfd-emptytext b { font-weight: 600; color: #0F2747; }
-.sfd-quick::before, .sfd-quick::after { content: ""; position: absolute; top: -8px; bottom: 0; left: 0; width: 14px; background: linear-gradient(90deg, #0F2747 5px, transparent 5px 9px, #0F2747 9px), repeating-linear-gradient(#0F2747 0 8px, #8FB0DE 8px 14px, #0F2747 14px 20px); }
-.sfd-quick::after { left: auto; right: 0; }
 .sfd-tile:hover { background: #EDF3FC; }
 .sfd-tile--main:hover { background: #FFD27A; }
 .sfd-search:focus-within { outline: 3px solid #2563EB; outline-offset: 1px; }
@@ -113,8 +111,7 @@
   .sfd { gap: 16px; }
   .sfd-h1 { font-size: 27px; }
   .sfd-search { flex-basis: 100%; }
-  .sfd-quick { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; padding: 0; border: 0; }
-  .sfd-quick::before, .sfd-quick::after { display: none; }
+  .sfd-quick { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; border: 0; }
   .sfd-tile { flex-direction: row; justify-content: flex-start; gap: 10px; height: 54px; padding: 0 12px; border-radius: 10px; border: 1px solid #D5E0EF; text-align: left; }
   .sfd-tile--main { grid-column: 1 / -1; border-color: #FFC454; }
   .sfd-card { padding: 20px 18px; }
