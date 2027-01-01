@@ -52,7 +52,7 @@ button is disabled in development and hidden in production.
 
 - Registering, by form or Google, creates an **Active** account with the
   **Staff** role and signs the person in. No approval is needed, so anyone who
-  can reach the site can get Staff access. `REGISTRATION_OPEN=False` in `.env`
+  can reach the site can use the store. `REGISTRATION_OPEN=False` in `.env`
   stops this: only administrators can then add people.
 - Administrators change roles and suspend accounts at `/accounts/users/`.
 - If a Google address matches an existing account, the person enters that
@@ -60,9 +60,15 @@ button is disabled in development and hidden in production.
 - Five failed sign-ins lock an address for five minutes.
 
 Roles and their permissions are defined in `apps/accounts/roles.py`. Run
-`migrate` after changing them.
+`migrate` after changing them or `ROLE_LIMITS`.
 
 ## Who can do what
+
+Every account can use the whole system. Only administrators open user management
+and see the sign-in details of other people in the audit log.
+
+Set `ROLE_LIMITS=True` in `.env` and run `migrate` to give each role only its own
+part:
 
 | Area | Administrator | Inventory Manager | Staff / Salesperson |
 | --- | --- | --- | --- |
@@ -211,8 +217,9 @@ Things to know about the free plans:
   messages are stored there too. A paid server, or a mail service that accepts
   port 2525, can use the `EMAIL_*` settings from `.env.example`.
 - `REGISTRATION_OPEN` is `true` in `render.yaml`, so anyone with the address can
-  create a Staff account. Set it to `false` there, in `netlify.toml` and under
-  Environment on Render to let only administrators add people.
+  create an account and use the whole store. Set it to `false` there, in `netlify.toml` and under
+  Environment on Render to let only administrators add people. `ROLE_LIMITS`
+  under Environment on Render limits each role to its own part.
 
 ## Images
 

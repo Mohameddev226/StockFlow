@@ -1,5 +1,8 @@
 """Roles and what they may do.
 
+The limits below only count when ROLE_LIMITS is on. Without it, every account can
+use the whole system, and only administrators manage the accounts themselves.
+
 Each role maps to a Django group of the same name. Groups are kept in step with
 this file by signals.py, so change permissions here and run ``migrate``.
 
@@ -9,6 +12,7 @@ Check permissions in views, never only in templates::
         permission_required = "accounts.manage_products"
 """
 
+from django.conf import settings
 from django.db import models
 
 
@@ -59,3 +63,10 @@ ROLE_PERMISSIONS = {
         "manage_customers",
     ],
 }
+
+
+def permissions_for(role):
+    if settings.ROLE_LIMITS or role == Role.ADMINISTRATOR:
+        return ROLE_PERMISSIONS[role]
+    # Whoever manages accounts could make themselves an administrator.
+    return [codename for codename in PERMISSIONS if codename != "manage_employees"]

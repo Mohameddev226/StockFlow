@@ -4,7 +4,7 @@ from django.urls import reverse
 from apps.accounts.models import User
 from apps.accounts.roles import Role
 
-from .utils import PASSWORD, AccountTestCase, make_admin, make_user
+from .utils import PASSWORD, AccountTestCase, lift_role_limits, make_admin, make_user
 
 
 class SignupTests(AccountTestCase):
@@ -62,6 +62,29 @@ class SignupTests(AccountTestCase):
         self.assertRedirects(response, "/admin/login/?next=/admin/")
         user.refresh_from_db()
         self.assertEqual(user.role, Role.STAFF)
+
+    def test_without_limits_new_users_get_the_whole_system(self):
+        lift_role_limits()
+        owner = make_admin()
+        self.register()
+        user = User.objects.get(email="amina@example.com")
+        page = self.client.get("/dashboard/", follow=True)
+        for label in ("Add Product", "Warehouses", "Purchases", "Expenses", "Settings"):
+            self.assertContains(page, label)
+        self.assertNotContains(page, "User Management")
+        # They still can't make themselves an administrator or shut out the owner.
+        for account, data in (
+            (user, {"action": "change_role", "role": "administrator"}),
+            (owner, {"action": "suspend"}),
+        ):
+            url = reverse("user_review", args=[account.pk])
+            self.assertEqual(self.client.post(url, data).status_code, 403)
+        self.assertEqual(self.client.get("/accounts/users/").status_code, 403)
+        self.assertRedirects(self.client.get("/admin/"), "/admin/login/?next=/admin/")
+        user.refresh_from_db()
+        owner.refresh_from_db()
+        self.assertEqual((user.role, user.is_staff), (Role.STAFF, False))
+        self.assertEqual(owner.status, "active")
 
     def test_a_refused_registration_signs_nobody_in(self):
         make_user("amina@example.com")

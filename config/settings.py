@@ -172,6 +172,9 @@ ACCOUNT_LOGIN_METHODS = {"email"}
 ACCOUNT_SIGNUP_FIELDS = ["email*", "password1*", "password2*"]
 # When False, only administrators can add people. Applies to Google as well.
 ACCOUNT_SIGNUP_ENABLED = env_bool("REGISTRATION_OPEN", True)
+# When False, every account can use the whole system, except user management.
+# When True, each role only gets its own part. See apps/accounts/roles.py.
+ROLE_LIMITS = env_bool("ROLE_LIMITS")
 # New accounts can be used straight away, without confirming the email address.
 ACCOUNT_EMAIL_VERIFICATION = "none"
 ACCOUNT_EMAIL_SUBJECT_PREFIX = ""

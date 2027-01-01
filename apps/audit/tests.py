@@ -1,7 +1,12 @@
 from django.test import TestCase
 from django.urls import reverse
 
-from apps.accounts.tests.utils import PASSWORD, make_admin, make_user
+from apps.accounts.tests.utils import (
+    PASSWORD,
+    lift_role_limits,
+    make_admin,
+    make_user,
+)
 from apps.core.testing import make_product, read_xlsx
 from apps.inventory.models import Product
 
@@ -31,6 +36,22 @@ class AuditTests(TestCase):
         self.assertNotIn("wrong password", f"{entries[0].subject}{entries[0].details}")
         self.assertEqual(entries[1].user, self.admin)
         self.assertEqual(entries[1].ip_address, "127.0.0.1")
+
+    def test_personal_details_are_only_for_administrators(self):
+        lift_role_limits()
+        self.sign_in("wrong password")
+        self.sign_in()
+        pages = {}
+        for user in (self.admin, make_user("s@example.com")):
+            self.client.force_login(user)
+            page = self.client.get(reverse("audit_list")).content.decode()
+            file = self.client.get(reverse("audit_list"), {"format": "xlsx"})
+            pages[user] = page + str(read_xlsx(file))
+        own, other = pages.values()
+        for text in ("IP address", "127.0.0.1", f"Address {self.admin.email}"):
+            self.assertIn(text, own)
+            self.assertNotIn(text, other)
+        self.assertIn("Signed in", other)
 
     def test_changes_show_the_old_and_the_new_value(self):
         product = make_product(self.admin)

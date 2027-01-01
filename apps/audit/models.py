@@ -4,6 +4,8 @@ from django.conf import settings
 from django.db import models
 from django.utils import timezone
 
+FAILED_SIGN_IN = "failed to sign in"
+
 
 class AuditLog(models.Model):
     """Who did what, and when. Entries are written once and never changed."""

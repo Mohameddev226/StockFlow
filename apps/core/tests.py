@@ -137,6 +137,9 @@ def url_names(patterns):
 class AccessTests(TestCase):
     """The server decides, whatever the menus show."""
 
+    allowed, menu = ALLOWED, MENU
+    net_profit = {ADMIN}
+
     @classmethod
     def setUpTestData(cls):
         cls.users = {
@@ -195,10 +198,10 @@ class AccessTests(TestCase):
             for name in url_names(get_resolver().url_patterns)
             if name and not re.match(r"account_|socialaccount_|google_", name)
         }
-        self.assertEqual(ours - OPEN, set(ALLOWED))
+        self.assertEqual(ours - OPEN, set(self.allowed))
 
     def test_visitors_have_to_sign_in(self):
-        for name in ALLOWED:
+        for name in self.allowed:
             with self.subTest(name):
                 url = self.address(name)
                 call = self.client.post if name in POST_ONLY else self.client.get
@@ -207,7 +210,7 @@ class AccessTests(TestCase):
     def test_every_address_for_every_role(self):
         for role, user in self.users.items():
             self.client.force_login(user)
-            for name, roles in ALLOWED.items():
+            for name, roles in self.allowed.items():
                 with self.subTest(name, role=role):
                     url = self.address(name)
                     if name in POST_ONLY:
@@ -225,24 +228,24 @@ class AccessTests(TestCase):
     def test_refused_roles_cannot_post_either(self):
         for role, user in self.users.items():
             self.client.force_login(user)
-            for name, roles in ALLOWED.items():
+            for name, roles in self.allowed.items():
                 if role not in roles:
                     with self.subTest(name, role=role):
                         response = self.client.post(self.address(name), {"name": "X"})
                         self.assertEqual(response.status_code, 403)
 
     def test_every_report_opens(self):
-        for role in STOCK_TEAM:
+        for role in self.allowed["report"]:
             self.client.force_login(self.users[role])
             for slug in REPORTS:
                 with self.subTest(slug, role=role):
                     page = self.client.get(reverse("report", args=[slug]))
-                    refused = slug == "net-profit" and role == MANAGER
+                    refused = slug == "net-profit" and role not in self.net_profit
                     self.assertEqual(page.status_code, 403 if refused else 200)
         self.assertEqual(self.client.get("/reports/nothing/").status_code, 404)
 
     def test_menu_shows_only_what_the_role_can_open(self):
-        for role, labels in MENU.items():
+        for role, labels in self.menu.items():
             self.client.force_login(self.users[role])
             page = self.client.get(reverse("dashboard"), follow=True)
             menu = page.context["navigation"]
@@ -258,7 +261,7 @@ class AccessTests(TestCase):
         for role, user in self.users.items():
             self.client.force_login(user)
             checked = set()
-            for name, roles in ALLOWED.items():
+            for name, roles in self.allowed.items():
                 if role not in roles or name in POST_ONLY:
                     continue
                 page = self.client.get(self.address(name), follow=True)

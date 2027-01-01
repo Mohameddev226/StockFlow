@@ -13,6 +13,8 @@ CONTACT_PUBLIC_ADDRESS = ""
 CURRENCY_SYMBOL = "$"
 ACCOUNT_SIGNUP_ENABLED = True
 EMAIL_ENABLED = True
+# Most tests check the limits. apps/core/test_open_access.py covers the rest.
+ROLE_LIMITS = True
 SITE_HOST = ""
 
 # run_tests.py prepares one database that every module starts from.

@@ -7,7 +7,8 @@ from concurrent.futures import ThreadPoolExecutor
 
 # The slowest ones come first, so that nothing is left waiting at the end.
 MODULES = [
-    "apps.core",
+    "apps.core.test_open_access",
+    "apps.core.tests",
     "apps.inventory.test_transactions",
     "apps.trading",
     "apps.inventory.tests",

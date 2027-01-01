@@ -2,7 +2,7 @@ from django.contrib.auth import get_user_model
 from django.contrib.auth.models import Group, Permission
 from django.db.models.signals import post_migrate, post_save
 
-from .roles import ROLE_PERMISSIONS, Role
+from .roles import Role, permissions_for
 
 
 def connect(app_config):
@@ -11,11 +11,11 @@ def connect(app_config):
 
 
 def sync_role_groups(using, **kwargs):
-    for role, codenames in ROLE_PERMISSIONS.items():
+    for role in Role:
         group, _ = Group.objects.using(using).get_or_create(name=role.label)
         group.permissions.set(
             Permission.objects.using(using).filter(
-                content_type__app_label="accounts", codename__in=codenames
+                content_type__app_label="accounts", codename__in=permissions_for(role)
             )
         )
 

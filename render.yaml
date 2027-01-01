@@ -26,7 +26,7 @@ services:
         value: Africa/Mogadishu
       - key: DJANGO_PROXY_COUNT
         value: "1"
-      # "true" lets anyone with the address create a Staff account.
+      # "true" lets anyone with the address create an account and use the store.
       - key: REGISTRATION_OPEN
         value: "true"
       # Copy its value to the same setting on Netlify.

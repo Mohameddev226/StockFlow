@@ -6,7 +6,7 @@ from django.contrib.auth.signals import (
     user_login_failed,
 )
 
-from .models import record
+from .models import FAILED_SIGN_IN, record
 
 
 def connect():
@@ -29,4 +29,4 @@ def log_out(sender, request, user, **kwargs):
 def log_failure(sender, credentials, request=None, **kwargs):
     if request:
         email = credentials.get("email") or credentials.get("username") or ""
-        record(request, "failed to sign in", f"Address {email}")
+        record(request, FAILED_SIGN_IN, f"Address {email}")

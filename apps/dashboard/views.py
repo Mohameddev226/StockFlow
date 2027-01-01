@@ -96,7 +96,7 @@ class WorkspaceView(UserPassesTestMixin, TemplateView):
     role = None
 
     def test_func(self):
-        return self.request.user.role in {self.role, Role.ADMINISTRATOR}
+        return self.request.user.role == self.role or self.can("manage_system_settings")
 
     def can(self, permission):
         return self.request.user.has_perm(f"accounts.{permission}")

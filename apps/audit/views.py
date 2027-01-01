@@ -4,7 +4,7 @@ from apps.core.forms import DateFilterForm, in_period
 from apps.core.tables import Column
 from apps.core.views import ListPage
 
-from .models import AuditLog
+from .models import FAILED_SIGN_IN, AuditLog
 
 
 class AuditFilterForm(DateFilterForm):
@@ -31,6 +31,14 @@ class AuditListPage(ListPage):
     paginate_by = 50
     export = True
 
+    def get_rows(self):
+        rows = super().get_rows()
+        # Failed sign-ins hold the addresses people typed.
+        return rows if self.manages_people() else rows.exclude(action=FAILED_SIGN_IN)
+
+    def manages_people(self):
+        return self.request.user.has_perm("accounts.manage_employees")
+
     def apply_filters(self, rows, values):
         rows = in_period(rows, values)
         if action := values.get("action"):
@@ -38,10 +46,11 @@ class AuditListPage(ListPage):
         return rows
 
     def get_columns(self):
-        return [
+        columns = [
             Column("When", "created_at", "datetime"),
             Column("Person", "user_name"),
             Column("Action", lambda entry: entry.action.capitalize()),
             Column("Record", "subject", sub="details", sub_label="Details"),
-            Column("IP address", "ip_address"),
+            self.manages_people() and Column("IP address", "ip_address"),
         ]
+        return [column for column in columns if column]
