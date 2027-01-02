@@ -206,9 +206,13 @@ itself.
 Things to know about the free plans:
 
 - Render's free server sleeps after 15 minutes without visitors and needs about a
-  minute to start. Netlify keeps a copy of the front page, which opens at once and
-  wakes the server (`static/js/wake.js`). Someone who opens another address first
-  still sees Render's own waiting page. A paid server doesn't sleep.
+  minute to start. Netlify visits it every 7 minutes to prevent that
+  (`netlify/functions/keep-awake.mjs`). This uses up to 744 of the 750 free hours
+  that Render gives each month, so a second free web service in the same
+  workspace would stop both before the month ends.
+- The server still restarts for a new version or when Render moves it. Netlify
+  keeps a copy of the front page for that time, which opens at once and waits for
+  the server (`static/js/wake.js`). Other addresses show Render's waiting page.
 - Render deletes a free database 30 days after it is made, unless it is upgraded.
   It makes no backups of it.
 - Render's free server can't send email through ports 25, 465 and 587, which
